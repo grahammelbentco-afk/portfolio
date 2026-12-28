@@ -1327,11 +1327,11 @@ export const footer = {
  * Privacy and terms pages. DRAFT (2026-11-22) for Jasper and Graham to approve before launch.
  * Facts checked against the build: the request forms open the visitor's own email app (nothing is
  * posted to a server), there are no cookies, analytics or third-party scripts, fonts are self-hosted,
- * and the site is served by Cloudflare Pages. Update these pages if any of that changes.
+ * and the site is served by GitHub Pages. Update these pages if any of that changes.
  * No business base or registration is stated (Jasper: internal).
  */
 export const legal = {
-  updated: "22 November 2026",
+  updated: "28 December 2026",
   privacy: {
     title: "Privacy policy",
     intro: "This page explains what we collect when you use webleta.com and what we do with it. The short version: very little, and only to reply to you.",
@@ -1345,7 +1345,7 @@ export const legal = {
       ] },
       { h: "Cookies and tracking", p: [
         "This site doesn't set cookies or use analytics or advertising trackers. Fonts and images are served from our own domain.",
-        "The site is hosted by Cloudflare. Like any host, Cloudflare may keep short-lived technical logs, such as IP addresses and browser types, to keep the site secure and running.",
+        "The site is hosted on GitHub Pages. Like any host, GitHub may keep short-lived technical logs, such as IP addresses and browser types, to keep the site secure and running.",
       ] },
       { h: "How long we keep it", p: [
         "We keep emails for as long as we need them to work with you, and for project records after that. Ask us and we'll delete your details, unless we have to keep them for a finished project's records.",

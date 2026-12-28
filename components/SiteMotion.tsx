@@ -22,7 +22,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 const TEXT = "h2, h3, p, blockquote, .eyebrow";
 const BOX = "li, figure, form, details, dl, table, img, .btn, [data-reveal-box]";
-const SKIP = "#top, #work, [data-intro], [data-reveal-skip]";
+const SKIP = "#top, #work:not([data-reveal-ok]), [data-intro], [data-reveal-skip]";
 const STAGGER = 70; // ms between items that enter together
 const MAX_STEPS = 8;
 
