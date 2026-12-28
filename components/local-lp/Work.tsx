@@ -4,7 +4,7 @@ import { cx, s } from "./styles";
 
 export default function Work() {
   return (
-    <section className={cx("sec dark")} id="work">
+    <section className={cx("sec dark")} id="work" data-reveal-ok="">
       <div className={s.workbg}>
         <HeroGradient />
       </div>

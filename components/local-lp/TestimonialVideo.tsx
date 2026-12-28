@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { cx, s } from "./styles";
 
 const LENGTH = 158; // seconds, 2:38
@@ -14,6 +14,25 @@ export default function TestimonialVideo() {
   const video = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
   const [time, setTime] = useState(-1); // -1 until it has started
+
+  // One nudge the first time the play button is in sight. The delay (in the CSS) lets the
+  // before/after sweep beside it finish first.
+  const button = useRef<HTMLButtonElement>(null);
+  const [nudge, setNudge] = useState(false);
+  useEffect(() => {
+    const icon = button.current?.firstElementChild;
+    if (!icon) return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        setNudge(true);
+        io.disconnect();
+      },
+      { threshold: 1 },
+    );
+    io.observe(icon);
+    return () => io.disconnect();
+  }, []);
 
   const toggle = () => {
     const v = video.current;
@@ -39,8 +58,10 @@ export default function TestimonialVideo() {
         onTimeUpdate={(e) => setTime(Math.floor(e.currentTarget.currentTime))}
       />
       <button
+        ref={button}
         type="button"
         className={cx(playing ? "pbtn on" : "pbtn")}
+        data-nudge={nudge || undefined}
         onClick={toggle}
         aria-label={playing ? "Pause the video" : "Play Nathan's video, 2 minutes 38 seconds"}
       >

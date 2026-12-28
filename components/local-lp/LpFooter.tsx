@@ -27,7 +27,7 @@ export default function LpFooter() {
           </div>
         </div>
         <div className={s.btm}>
-          <p>© 2026 Webleta <a href="/privacy/">Privacy policy</a></p>
+          <p>© 2026 Webleta <a href="/privacy/">Privacy Policy</a></p>
           <a className={s.top} href="#main">Back to top <span aria-hidden="true">↑</span></a>
         </div>
       </div>

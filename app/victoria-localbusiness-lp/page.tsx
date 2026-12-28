@@ -6,6 +6,8 @@ import Featured from "@/components/local-lp/Featured";
 import FinalCta from "@/components/local-lp/FinalCta";
 import Hero from "@/components/local-lp/Hero";
 import LpFooter from "@/components/local-lp/LpFooter";
+import SiteMotion from "@/components/SiteMotion";
+import PreviewDialog from "@/components/local-lp/PreviewDialog";
 import Pricing from "@/components/local-lp/Pricing";
 import Problems from "@/components/local-lp/Problems";
 import Steps from "@/components/local-lp/Steps";
@@ -52,6 +54,8 @@ export default function Page() {
         <FinalCta />
       </main>
       <LpFooter />
+      <PreviewDialog />
+      <SiteMotion />
     </div>
   );
 }

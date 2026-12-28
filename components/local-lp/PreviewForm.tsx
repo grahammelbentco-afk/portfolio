@@ -10,7 +10,7 @@ import { s } from "./styles";
  * sending opens the visitor's email app with the request filled in. Nothing is sent until they
  * press send there, and the message below the form says so.
  */
-export default function PreviewForm() {
+export default function PreviewForm({ id = "preview" }: { id?: string }) {
   const [sent, setSent] = useState(false);
 
   const onSubmit = (e: FormEvent<HTMLFormElement>) => {
@@ -25,8 +25,8 @@ export default function PreviewForm() {
   };
 
   return (
-    <form id="preview" onSubmit={onSubmit} aria-labelledby="preview-title">
-      <h2 id="preview-title">Get your free preview</h2>
+    <form id={id} onSubmit={onSubmit} aria-labelledby={`${id}-title`}>
+      <h2 id={`${id}-title`}>Get your free preview</h2>
       <p className={s.fsub}>Takes 30 seconds. A real person replies within one working day.</p>
       <div className={s.fields}>
         <label>
@@ -51,7 +51,7 @@ export default function PreviewForm() {
       </div>
       <p className={s.fine}>
         <Shield />
-        Free. No card, no contract. <a href="/privacy/">Privacy</a>
+        Free. No card, no contract. <a href="/privacy/" target="_blank" rel="noopener">Privacy Policy</a>
       </p>
     </form>
   );

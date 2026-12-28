@@ -60,3 +60,10 @@ export const Globe = () => (
     <path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z" />
   </svg>
 );
+
+/** Play or pause, for the small toggle on the looping clips. */
+export const PlayPause = ({ playing }: { playing: boolean }) => (
+  <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+    <path d={playing ? "M7 5h3.4v14H7zM13.6 5H17v14h-3.4z" : "M8.5 5.6v12.8c0 .8.9 1.3 1.6.8l9.3-6.4a1 1 0 0 0 0-1.6L10.1 4.8c-.7-.5-1.6 0-1.6.8z"} />
+  </svg>
+);

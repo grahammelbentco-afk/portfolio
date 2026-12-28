@@ -6,7 +6,7 @@ import { cx, s } from "./styles";
 
 export default function Hero() {
   return (
-    <section className={s.hero} aria-label="Free website preview">
+    <section className={s.hero} data-reveal-skip aria-label="Free website preview">
       <HeroWall />
       <div className={s.veil} aria-hidden="true" />
       <div className={s.hgrid}>

@@ -9,10 +9,10 @@ import { cx, s } from "./styles";
  * compare; on desktop the wrapper disappears (display: contents) and they stay one above the other.
  */
 export default function Compare({ label, children }: { label: string; children: ReactNode }) {
-  const { pos, setPos, drag } = useSlider();
+  const { box, pos, setPos, drag } = useSlider();
 
   return (
-    <div className={s.cmp} style={{ "--p": `${pos}%` } as CSSProperties} {...drag}>
+    <div ref={box} className={s.cmp} style={{ "--p": `${pos}%` } as CSSProperties} {...drag}>
       {children}
       <span className={cx("tg l")} aria-hidden="true">Before</span>
       <span className={cx("tg r")} aria-hidden="true">After</span>
