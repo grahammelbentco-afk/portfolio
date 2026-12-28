@@ -11,7 +11,7 @@ export default function TopBar() {
       <a className={`${s.home} ${header.logo}`} href="#main" aria-label="Webleta">
         <HeaderLogo className={header.logoSvg} bigClass={header.logoBig} sparkClass={header.logoSpark} />
       </a>
-      <nav aria-label="Main"><a className={s.quiet} href={booking}><Phone />Book a call</a><a className={s.btn} href="#preview">Get my free preview</a></nav>
+      <nav aria-label="Main"><a className={s.quiet} href={booking}><Phone />Book a call</a></nav>
     </header>
   );
 }
