@@ -3456,11 +3456,17 @@
     overflow: hidden;
     background: #051A2D;
   }
-  .page .popv video {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+  .page .popv .wall {
+    top: 50%;
+    z-index: 0;
+    gap: 8px;
+    height: 767px;
+  }
+  .page .popv .wrow {
+    gap: 8px;
+  }
+  .page .popv .wrow img {
+    height: 122px;
   }
   .page .pop form {
     grid-column: 2;
@@ -3512,7 +3518,7 @@
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .page .pop[open] .popv video {
+  .page .pop[open] .popv .wall {
     animation: popsettle 1.2s cubic-bezier(.16,1,.3,1) both;
   }
   .page .pop[open] form > * {
@@ -3529,7 +3535,7 @@
   }
 }
 @keyframes popsettle {
-  from { transform: scale(1.12); }
+  from { scale: 1.12; }
 }
 @keyframes poprise {
   from { opacity: 0; transform: translateY(12px); }
@@ -3552,7 +3558,7 @@
     opacity: 0;
     transition: opacity .2s ease;
   }
-  .page .clip:hover .cliptoggle,.page .popv:hover .cliptoggle,.page .cliptoggle:focus-visible {
+  .page .clip:hover .cliptoggle,.page .cliptoggle:focus-visible {
     opacity: 1;
   }
 }
@@ -3569,19 +3575,21 @@
   100% { box-shadow: 0 0 0 26px rgba(255,129,51,0); }
 }
 
-/* Problem cards, the "after" pictures (desktop): every 8s a soft light glides across each one, left
-   card first, and its teal dot sends out one quiet ring. Hovering a card holds it still. */
+/* Problem cards, the "after" pictures (desktop): each one acts out its own fix on a 9s loop.
+   The hero image drifts, the page loads in, the listing climbs to first, the call button is tapped.
+   Each starts a beat after the last; hovering a card holds it still. */
 @media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
-  .page .probs .rv.fix::after {
-    content: "";
-    position: absolute;
-    z-index: 3;
-    inset: 0;
-    background: linear-gradient(108deg, transparent 38%, rgba(255,255,255,.38) 50%, transparent 62%);
-    transform: translateX(-100%);
-    animation: probsheen 8s cubic-bezier(.4,0,.2,1) infinite;
-    pointer-events: none;
+  .page .probs .r1.fix .plp { overflow: hidden; }
+  .page .probs .r1.fix .plp img { animation: probdrift 9s ease-in-out infinite; }
+  .page .probs .r2.fix .mob .pic img { animation: probload 9s cubic-bezier(.22,1,.36,1) infinite; }
+  .page .probs .r2.fix .mob h5,.page .probs .r2.fix .mob .ln2,.page .probs .r2.fix .mob .cta {
+    animation: probrise 9s cubic-bezier(.22,1,.36,1) infinite;
   }
+  .page .probs .r2.fix .mob .ln2 { animation-delay: .1s; }
+  .page .probs .r2.fix .mob .cta { animation-delay: .2s; }
+  .page .probs .r3.fix .rs { animation: probdown 9s cubic-bezier(.65,0,.35,1) infinite; }
+  .page .probs .r3.fix .rs.me { position: relative; z-index: 1; background: #fff; animation-name: probclimb; }
+  .page .probs .r4.fix .mob .cta.big { animation: probtap 9s ease-out infinite; }
   .page .probs .rv.fix .an i::after {
     content: "";
     position: absolute;
@@ -3589,21 +3597,289 @@
     border-radius: 50%;
     border: 1.5px solid #19E3D2;
     opacity: 0;
-    animation: probring 8s ease-out infinite;
+    animation: probring 9s ease-out infinite;
   }
-  .page .probs li:nth-child(2) .rv.fix::after,.page .probs li:nth-child(2) .rv.fix .an i::after { animation-delay: .45s; }
-  .page .probs li:nth-child(3) .rv.fix::after,.page .probs li:nth-child(3) .rv.fix .an i::after { animation-delay: .9s; }
-  .page .probs li:nth-child(4) .rv.fix::after,.page .probs li:nth-child(4) .rv.fix .an i::after { animation-delay: 1.35s; }
-  .page .probs li:hover .rv.fix::after,.page .probs li:hover .rv.fix .an i::after {
+  .page .probs li:hover .rv.fix *,.page .probs li:hover .rv.fix *::after {
     animation-play-state: paused;
+  }
+}
+@keyframes probdrift {
+  50% { transform: scale(1.035); }
+}
+@keyframes probload {
+  0%, 6% { opacity: 0; filter: blur(8px); transform: scale(1.08); }
+  24%, 92% { opacity: 1; filter: none; transform: none; }
+  100% { opacity: 0; filter: blur(8px); transform: scale(1.08); }
+}
+@keyframes probrise {
+  0%, 10% { opacity: 0; transform: translateY(8px); }
+  24%, 92% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: translateY(8px); }
+}
+/* Rows are 24px apart: "your business" starts third and ends first. */
+@keyframes probclimb {
+  0%, 14% { transform: translateY(48px); }
+  34%, 90% { transform: none; }
+  100% { transform: translateY(48px); }
+}
+@keyframes probdown {
+  0%, 14% { transform: translateY(-24px); }
+  34%, 90% { transform: none; }
+  100% { transform: translateY(-24px); }
+}
+@keyframes probtap {
+  0%, 40% { transform: none; box-shadow: 0 0 0 0 rgba(21,101,192,0); }
+  43% { transform: scale(.95); box-shadow: 0 0 0 0 rgba(21,101,192,.55); }
+  52% { transform: none; }
+  60%, 100% { box-shadow: 0 0 0 10px rgba(21,101,192,0); }
+}
+@keyframes probring {
+  0%, 34% { transform: scale(.8); opacity: 0; }
+  36% { opacity: .9; }
+  55%, 100% { transform: scale(3.2); opacity: 0; }
+}
+
+/* The light sweep, kept on the new design's screen only. */
+@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+  .page .probs .r1.fix .plp { position: relative; }
+  .page .probs .r1.fix .plp::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(108deg, transparent 38%, rgba(255,255,255,.35) 50%, transparent 62%);
+    transform: translateX(-100%);
+    animation: probsheen 4.5s cubic-bezier(.4,0,.2,1) infinite;
+    pointer-events: none;
   }
 }
 @keyframes probsheen {
   0% { transform: translateX(-100%); }
-  24%, 100% { transform: translateX(100%); }
+  36%, 100% { transform: translateX(100%); }
 }
-@keyframes probring {
-  0%, 11% { transform: scale(.8); opacity: 0; }
-  13% { opacity: .9; }
-  32%, 100% { transform: scale(3.2); opacity: 0; }
+
+/* Popup open: the page behind is locked; the popup scrolls on its own if it is taller than the screen. */
+.page .pop {
+  overscroll-behavior: contain;
+}
+:global(html):has(.page .pop[open]) :global(body) {
+  overflow: hidden;
+}
+.page .pop::backdrop {
+  touch-action: none;
+}
+
+/* "Email us and we'll help you choose" */
+.page .sec.pricing .help a {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: color .2s ease, text-underline-offset .2s ease;
+}
+.page .sec.pricing .help a:hover {
+  color: #B4460B;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+
+/* How it works: one step is "on" at a time, 1, 2, 3 and round again. Its circle grows and swaps
+   the number for a picture. */
+.page .steps .n {
+  position: relative;
+  z-index: 1;
+}
+.page .steps .n b {
+  font-weight: inherit;
+}
+.page .steps .n img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 30%;
+  opacity: 0;
+}
+.page .steps li:nth-child(2) .n img {
+  object-position: 0 100%; /* the page sketches */
+}
+@media (prefers-reduced-motion: no-preference) {
+  .page .steps .n { --grow: 1.35; animation: stepnum 9s cubic-bezier(.22,1,.36,1) infinite backwards; }
+  .page .steps .n b { animation: stepout 9s ease infinite backwards; }
+  .page .steps .n img { animation: stepin 9s ease infinite backwards; }
+  .page .steps li:nth-child(2) :is(.n, .n b, .n img) { animation-delay: 3s; }
+  .page .steps li:nth-child(3) :is(.n, .n b, .n img) { animation-delay: 6s; }
+  .page .steps:hover :is(.n, .n b, .n img) { animation-play-state: paused; }
+}
+@media (min-width: 900px) {
+  .page .steps .n { --grow: 1.7; }
+}
+@keyframes stepnum {
+  0%, 40%, 100% { transform: none; box-shadow: 0 0 0 12px #EEF7F6, 0 0 0 12px rgba(143,233,218,0); }
+  7%, 32% { transform: scale(var(--grow)); box-shadow: 0 0 0 3px #8FE9DA, 0 14px 26px 2px rgba(7,34,59,.25); }
+}
+@keyframes stepin {
+  0%, 38%, 100% { opacity: 0; transform: scale(1.15); }
+  9%, 31% { opacity: 1; transform: none; }
+}
+@keyframes stepout {
+  0%, 38%, 100% { opacity: 1; }
+  6%, 33% { opacity: 0; }
+}
+
+/* The same hover for the other text links: form, popup, contact card and footer. */
+.page :is(.fine, .done, .one dd) a,.page footer :is(p, .cols) a:not([aria-label]) {
+  text-underline-offset: 3px;
+  transition: color .2s ease, text-underline-offset .2s ease;
+}
+.page :is(.fine, .done, .one dd) a:hover {
+  color: #B4460B;
+  text-decoration-line: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+.page footer :is(p, .cols) a:not([aria-label]):hover {
+  color: #FF9A5C;
+  text-decoration-line: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+
+.page footer .top:hover {
+  color: #FF9A5C;
+}
+
+/* Keep the pictures inside their circles, zoom into the sketches, and clear the step titles. */
+.page .steps .n {
+  overflow: hidden;
+}
+.page .steps li:nth-child(2) .n img {
+  scale: 2.2;
+  transform-origin: 0 100%;
+}
+@media (min-width: 900px) {
+  .page .steps .n {
+    margin-bottom: 42px;
+  }
+}
+
+/* Sound and full screen: only while the video is in play, in the bottom corners with the same 16px
+   inset on both sides, just above the seek line, either side of the play button. */
+.page .vtools {
+  position: absolute;
+  bottom: 34px;
+  left: 16px;
+  right: 16px;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+}
+.page .vtools button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(3 15 28 / .72);
+  color: #fff;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.page .vtools button:hover {
+  background: #FF8133;
+  color: #051A2D;
+}
+.page .vtools button:focus-visible {
+  outline: 3px solid #19E3D2;
+  outline-offset: 2px;
+}
+.page .vtools svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+@media (hover: hover) {
+  .page .vtools {
+    opacity: 0;
+    transition: opacity .2s ease;
+  }
+  .page .mecw:hover .vtools,.page .vtools:focus-within {
+    opacity: 1;
+  }
+}
+
+/* Frame the website card (step 1) and the screen being built (step 3) inside their circles. */
+.page .steps li:first-child .n img {
+  object-position: 45% 45%;
+}
+.page .steps li:nth-child(3) .n img {
+  object-position: 56% 50%;
+  scale: 1.2;
+  transform-origin: 50% 35%;
+}
+
+/* Testimonial lightbox: the whole portrait frame, centred on a dark backdrop. */
+.page .lbox {
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+}
+.page .lbox::backdrop {
+  background: rgba(2,12,22,.92);
+  touch-action: none;
+}
+.page .lbox video {
+  display: block;
+  width: min(92vw, 84dvh * 9 / 16);
+  aspect-ratio: 9/16;
+  object-fit: contain;
+  border-radius: 16px;
+  background: #051A2D;
+}
+.page .lbox > button {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  color: #07223B;
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+}
+.page .lbox > button:focus-visible {
+  outline: 3px solid #19E3D2;
+  outline-offset: 2px;
+}
+:global(html):has(.page .lbox[open]) :global(body) {
+  overflow: hidden;
+}
+
+/* Phone and tablet: the same connecting line as desktop, run down between the circles. */
+@media (max-width: 899px) {
+  .page .steps li {
+    position: relative;
+  }
+  .page .steps li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: 25px;
+    top: 52px;
+    bottom: -28px; /* reaches across the gap to the next circle */
+    width: 2px;
+    background: #07223B;
+  }
 }

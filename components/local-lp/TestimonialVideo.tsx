@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { cx, s } from "./styles";
+import { getLenis } from "@/lib/smooth";
 
 const LENGTH = 158; // seconds, 2:38
 
@@ -34,6 +35,36 @@ export default function TestimonialVideo() {
     return () => io.disconnect();
   }, []);
 
+  const [muted, setMuted] = useState(false);
+  const flipSound = () => {
+    if (video.current) video.current.muted = !video.current.muted;
+  };
+  // The clip is portrait, so true full screen crops into his face. It opens in a lightbox instead,
+  // carries on from the same second, and hands the position back when closed.
+  const box = useRef<HTMLDialogElement>(null);
+  const big = useRef<HTMLVideoElement>(null);
+  const enlarge = () => {
+    const v = video.current;
+    const b = big.current;
+    if (!v || !b) return;
+    v.pause();
+    b.currentTime = v.currentTime;
+    b.muted = v.muted;
+    box.current?.showModal();
+    getLenis()?.stop();
+    b.play().catch(() => {});
+  };
+  const shrink = () => {
+    const v = video.current;
+    const b = big.current;
+    getLenis()?.start();
+    if (!v || !b) return;
+    b.pause();
+    v.currentTime = b.currentTime;
+    v.muted = b.muted;
+    setTime(Math.floor(b.currentTime));
+  };
+
   const toggle = () => {
     const v = video.current;
     if (!v) return;
@@ -52,6 +83,7 @@ export default function TestimonialVideo() {
         preload="none"
         playsInline
         disablePictureInPicture
+        onVolumeChange={(e) => setMuted(e.currentTarget.muted)}
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
         onEnded={() => setPlaying(false)}
@@ -74,6 +106,21 @@ export default function TestimonialVideo() {
           </svg>
         </span>
       </button>
+      {playing && (
+        <div className={cx("vtools")}>
+          <button type="button" onClick={flipSound} aria-label={muted ? "Turn sound on" : "Turn sound off"}>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 9v6h4l5 4V5L8 9z" />
+              <path d={muted ? "M16.5 9.5l5 5M21.5 9.5l-5 5" : "M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"} />
+            </svg>
+          </button>
+          <button type="button" onClick={enlarge} aria-label="Watch larger">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" />
+            </svg>
+          </button>
+        </div>
+      )}
       {time >= 0 && (
         <input
           type="range"
@@ -91,6 +138,22 @@ export default function TestimonialVideo() {
           aria-label="Move through the video"
         />
       )}
+      <dialog ref={box} className={cx("lbox")} onClose={shrink} data-lenis-prevent aria-label="Nathan's video">
+        <video
+          ref={big}
+          src="/videos/nathan-coul-testimonial.mp4"
+          poster="/images/local-lp/nathan-poster.webp"
+          aria-label="Nathan Coul talks about working with Webleta, with captions"
+          preload="none"
+          controls
+          controlsList="nofullscreen nodownload"
+          disablePictureInPicture
+          playsInline
+        />
+        <button type="button" onClick={() => box.current?.close()} aria-label="Close video">
+          ×
+        </button>
+      </dialog>
     </div>
   );
 }
