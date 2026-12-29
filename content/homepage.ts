@@ -30,14 +30,6 @@ export type Hook = { title: string; text: string; lead?: boolean };
 
 export type SocialLink = { platform: "facebook" | "instagram" | "upwork" | "gmail"; label: string; href: string | null };
 
-/** A review platform shown in the trust band, using the platform's own logo file. */
-export type TrustPlatform = {
-  name: string;
-  icon: { src: string; width: number; height: number };
-  /** Public profile URL. Null renders the logo without a link. */
-  href: string | null;
-};
-
 export type PlaceholderSection = {
   id: string;
   title: string;
@@ -62,7 +54,7 @@ export const site = {
   /** Longer line for social shares, where there's room to name agencies too. */
   shareDescription:
     "Webleta redesigns outdated websites, builds new ones and runs SEO and digital marketing for businesses worldwide, plus white-label web design and development for agencies.",
-  shareImage: { src: "/og-image.jpg", width: 1200, height: 630, alt: "Graham and Jasper of Webleta working on a website together at a laptop." },
+  shareImage: { src: "/og-image.jpg", width: 1200, height: 630, alt: "Graham of Webleta working on a website with an expert at a laptop." },
   /**
    * False while this is the staging preview: adds noindex and a disallow-all robots.txt.
    * At launch on webleta.com, set to true AND delete the X-Robots-Tag line in public/_headers.
@@ -139,13 +131,12 @@ export const hero = {
   lede: "Outdated website, or no website at all? We design fast, modern websites, then use SEO and digital marketing to turn them into a steady source of calls, bookings and sales.",
   secondaryCta: { label: "See the work", href: "#work" },
   // Graham's outline: social icons under the buttons.
-  // UNCONFIRMED: no profile URLs yet. href null renders the icon without a link.
+  // href null renders the icon without a link.
   social: [
     // Revision 88: Facebook, Instagram, Upwork and email (Gmail icon), per the hero notes.
-    // Links from Graham, 2026-11-22. UNCONFIRMED: no Instagram profile yet (href null shows the
-    // icon without a link).
+    // Links confirmed by Graham, 2026-12-29.
     { platform: "facebook", label: "Webleta on Facebook", href: "https://www.facebook.com/webleta" },
-    { platform: "instagram", label: "Webleta on Instagram", href: null },
+    { platform: "instagram", label: "Webleta on Instagram", href: "https://www.instagram.com/webleta" },
     { platform: "upwork", label: "Webleta on Upwork", href: "https://www.upwork.com/agencies/1876595244121294267/" },
   ] satisfies SocialLink[],
   // Graham's outline: three staggered cards, Design / Market / Conversion.
@@ -248,29 +239,6 @@ export const hooks: Hook[] = [
 ];
 
 /**
- * Profiles in the trust band (Graham, 2026-11-23): Upwork and Facebook, the two real public
- * profiles we have. Google Reviews and Trustindex were removed because no profiles exist yet;
- * add Google back (icon /brands/google-g.svg) once the Google Business Profile has reviews.
- * Marks are Simple Icons paths in each brand's colour.
- */
-export const trust = {
-  title: "Find us on",
-  platforms: [
-    {
-      // Same figure as reviews.proof, from the Upwork agency profile.
-      name: "Upwork · 100% Job Success",
-      icon: { src: "/brands/upwork-mark.svg", width: 24, height: 24 },
-      href: "https://www.upwork.com/agencies/1876595244121294267/",
-    },
-    {
-      name: "Facebook",
-      icon: { src: "/brands/facebook-mark.svg", width: 24, height: 24 },
-      href: "https://www.facebook.com/webleta",
-    },
-  ] satisfies TrustPlatform[],
-};
-
-/**
  * About section (Graham's outline: "freedom for creativity"). Copy from V1.6 p.3-4
  * ("Who we are", "What we're for"), shortened with the humanizer skill, 2026-11-14.
  * Jasper: no mention of tools or AI on the site, so V1.6's AI-assisted paragraph is left out.
@@ -303,22 +271,22 @@ export const about = {
     { label: "Care", value: "Daily support" },
   ],
   link: { label: "See the work", href: "#work" },
-  // Revision 88 (Jasper): quiet text links to our own sites, here instead of the footer.
-  // Both always show (Jasper, Revision 89). UNCONFIRMED: Jasper has no personal site yet, so
-  // his link goes to the contact section; set `href` to his site when it exists (`external`
-  // true). Graham's portfolio lives at /graham on this site (2026-11-26), same tab.
+  // Quiet text link to Graham's portfolio, at /graham on this site, same tab (Graham, 2026-12-29).
   people: [
-    { label: "Meet our technical head", href: "#contact", external: false },
-    { label: "Meet our manager", href: "/graham/", external: false },
+    {
+      label: "Meet the founder", href: "/graham/", external: false,
+      // Graham's pop-out profile photo, cropped square around its ring; CSS makes it a circle.
+      photo: { src: "/images/team-graham-256.webp", width: 256, height: 256 },
+    },
   ],
   // Team photo from about-image.jpg (2026-11-22), resized to 1056x1440 WebP with sharp.
   image: {
     src: "/images/about-graham-jasper-office-1056.webp",
     width: 1056,
     height: 1440,
-    alt: "Graham Orprecio types on a laptop at a white desk while Jasper Diaz stands beside him and points at the screen, in an office with wood-slat walls and plants.",
+    alt: "Graham Orprecio types on a laptop at a white desk while an expert stands beside him and points at the screen, in an office with wood-slat walls and plants.",
   },
-  caption: "Graham and Jasper working together.",
+  caption: "Graham working with an expert.",
 };
 
 /**
@@ -449,7 +417,8 @@ export const problems = {
 export type ServiceIcon = "code" | "web" | "app" | "search" | "mail" | "phone" | "social" | "pen" | "care";
 
 /** A platform logo (Simple Icons, CC0 SVG data; marks belong to their owners) in its brand colour. */
-export type PlatformLogo = { name: string; file: string; colour: string };
+/** `fullColour` shows the file as it is, instead of as a mask painted in `colour`. */
+export type PlatformLogo = { name: string; file: string; colour: string; fullColour?: boolean };
 
 /**
  * A device photo with a blank screen. `screen` is the screen's box in % of the photo,
@@ -476,15 +445,13 @@ export type ServiceTile = {
   colour: TileColour;
   /** Grid slot, following Graham's reference bento. */
   slot: "hero" | "a" | "b" | "wide" | "c" | "d" | "e";
-  /** A photo shown in duotone over the tile colour. */
-  photo?: { base: string; alt: string; position?: string };
-  /** Or a device photo with a coded screen on its glass. */
+  /** A device photo with a coded screen on its glass. */
   stage?: DeviceStage;
   ui?: "dashboard" | "app";
   logos: PlatformLogo[];
-  /** The photo is light where the icon sits, so the icon is drawn dark. */
-  /** Or a coded scene instead of a photo: a real build in a browser with a photo print (R105). */
-  art?: "build";
+  /** Or a coded scene: the lead tile's real build (R105), or one from ServiceArt.tsx. */
+  art?: "build" | "seo" | "email" | "apps" | "social" | "content" | "mobile";
+  /** The tile is light, so its icon is drawn dark. */
   lightCorner?: boolean;
 };
 
@@ -493,7 +460,7 @@ const logo = {
   next: { name: "Next.js", file: "/brands/si/nextdotjs.svg", colour: "#000000" },
   astro: { name: "Astro", file: "/brands/si/astro.svg", colour: "#BC52EE" },
   react: { name: "React", file: "/brands/si/react.svg", colour: "#087EA4" },
-  google: { name: "Google", file: "/brands/si/google.svg", colour: "#4285F4" },
+  google: { name: "Google", file: "/brands/google-g.svg", colour: "#4285F4", fullColour: true },
   gmail: { name: "Gmail", file: "/brands/si/gmail.svg", colour: "#EA4335" },
   apple: { name: "Apple", file: "/brands/si/apple.svg", colour: "#000000" },
   android: { name: "Android", file: "/brands/si/android.svg", colour: "#34A853" },
@@ -514,13 +481,10 @@ const logo = {
 export const services = {
   eyebrow: "Web design and digital marketing services",
   // Revision 98 (Graham's note via Jasper): "Website first then everything follows".
-  // Revision 104 (Graham: "iwas tayo sa vector base... more on real image"): real-looking photos in
-  // the tile colour's duotone, as his reference. Jasper's own desk photo leads; the rest are the
-  // earlier flux-pro photos (2026-11-14/18 manifests). The svc3 illustrations are no longer used.
   title: { mark: "A website that sells.", rest: "Then we bring you customers." },
   intro: "Every service fixes a specific problem. We start with a website that turns visitors into enquiries, then use SEO, email, social and content to bring the right people to it. Pick one, or several.",
-  // 2026-11-22 (Graham): every tile its own colour, matched to the Benefits cards' gradients so the
-  // two sections look uniform. See the end of Services.module.css.
+  // 2026-12-29 (Graham's artboard): plain-colour tiles with coded scenes; the website tile is
+  // unchanged. "\n" marks the artboard's line breaks.
   tiles: [
     {
       id: "websites", slot: "hero", colour: "seafoam", icon: "web",
@@ -532,38 +496,38 @@ export const services = {
     },
     {
       id: "apps", slot: "wide", colour: "dusk", icon: "app",
-      title: "Web applications", text: "Still booking by phone and spreadsheet? Booking systems and client portals that handle the admin for you.",
-      photo: { base: "/images/services/svc-apps", alt: "Close-up of code in a code editor while a web application is being built.", position: "50% 50%" },
+      title: "Web applications", text: "Still booking by phone and spreadsheet?\nBooking systems and client portals\nthat handle the admin for you.",
+      art: "apps",
       logos: [],
     },
     {
       id: "seo", slot: "a", lightCorner: true, colour: "ochre", icon: "search",
-      title: "SEO", text: "Invisible on Google? Local SEO that puts you in front of people searching nearby.",
-      photo: { base: "/images/services/svc-seo", alt: "A phone open on the Google search page, with the Google logo on a screen behind it.", position: "50% 50%" },
+      title: "SEO", text: "Invisible on Google?\nLocal SEO that puts you in front\nof people searching nearby.",
+      art: "seo",
       logos: [logo.google],
     },
     {
       id: "email", slot: "b", colour: "harbour", icon: "mail",
-      title: "Email marketing", text: "Past customers forget you. Newsletters that bring them back for the next job.",
-      photo: { base: "/images/services/svc-email", alt: "Close-up of a phone screen showing the Google and Calendar app icons.", position: "50% 50%" },
+      title: "Email marketing", text: "Past customers forget you.\nNewsletters that bring them\nback for the next job.",
+      art: "email",
       logos: [logo.gmail],
     },
     {
       id: "social", slot: "d", colour: "kelp", icon: "social",
-      title: "Social media marketing", text: "Quiet social pages? Branded posts that send followers to your website.",
-      photo: { base: "/images/services/svc-social", alt: "A phone with a Social folder of Facebook, Instagram, WhatsApp and YouTube apps.", position: "50% 50%" },
+      title: "Social media marketing", text: "Quiet social pages?\nBranded posts that send\nfollowers to your website.",
+      art: "social",
       logos: [logo.instagram, logo.facebook, logo.tiktok, logo.linkedin],
     },
     {
       id: "content", slot: "e", colour: "navy", icon: "pen",
-      title: "Content marketing", text: "Same questions every day? Articles that answer them and help you rank on Google.",
-      photo: { base: "/images/services/svc-content", alt: "Hands on a laptop designing content for a blog and social posts in Canva.", position: "50% 50%" },
+      title: "Content marketing", text: "Same questions every day?\nArticles that answer them\nand help you rank on Google.",
+      art: "content",
       logos: [],
     },
     {
       id: "mobile", slot: "c", colour: "coral", icon: "phone",
-      title: "Mobile apps", text: "Regulars want it easier. Your own app for repeat bookings and orders.",
-      photo: { base: "/images/services/svc-mobile", alt: "A hand holding a phone with app icons in front of a website on a monitor.", position: "50% 50%" },
+      title: "Mobile apps", text: "Regulars want it easier.\nYour own app for repeat\nbookings and orders.",
+      art: "mobile",
       logos: [logo.apple, logo.android],
     },
   ] satisfies ServiceTile[],
@@ -589,7 +553,7 @@ export const ctaBanner = {
 /**
  * Steps (Graham's outline: "Steps / OPTIONAL"; reference "See it before we build it").
  * Ties to the band's "See it first" hook. UNCONFIRMED: the free preview offer is not
- * confirmed by Graham. The compare slider is an illustration, not a client site.
+ * confirmed by Graham. The compare slider shows a real client's site.
  */
 /** Copy for the shared three-step request form (components/RequestForm.tsx). */
 export type RequestFormCopy = {
@@ -618,52 +582,14 @@ export const steps = {
     { title: "Plan the pages", text: "Like it? We agree the pages, the scope and the price, in writing.", pay: "Free" },
     { title: "Build and launch", text: "We build it, move your content across and put it live.", pay: "Agreed price" },
   ],
-  // Revision 52: the example preview is Tidewell Physio, a fictional physio group with three
-  // Brisbane clinics (Notion: Australian local service businesses, often multi-location,
-  // where booking is the conversion). Names, hours, times and the rating are illustrative.
-  // Photo: fal flux-pro ultra (tidewell-knee, Revision 61), polo lettering healed locally.
+  // A real client's homepage, before and after, as on the Victoria landing page (Graham,
+  // 2026-12-29). Before: web.archive.org, October 2023. Both images are 1680x1050.
   compare: {
-    label: "Compare the site today with the preview",
-    before: "Today",
-    after: "Your preview",
-    hint: "Drag to compare. An example: yours is designed for your business.",
-    url: "tidewellphysio.com.au",
-    start: 20,
-    today: {
-      name: "Tidewell Physiotherapy",
-      phone: "Call us: 07 3123 4567",
-      hours: "Mon to Fri 8am - 6pm",
-      nav: ["Home", "About Us", "Services", "Our Team", "Contact Us"],
-      book: "Book Now",
-      title: "Welcome to Tidewell Physiotherapy",
-      servicesTitle: "Our Services",
-      services: ["Physiotherapy", "Remedial Massage", "Clinical Pilates"],
-      button: "Read More",
-      footer: "Copyright 2014 Tidewell Physiotherapy. All rights reserved.",
-    },
-    preview: {
-      name: "Tidewell",
-      nav: ["Treatments", "Clinics", "Team", "Prices"],
-      phone: "07 3123 4567",
-      book: "Book online",
-      headline: ["Find out why", "your knee hurts."],
-      sub: "Physio, pilates and massage at three Brisbane clinics. We find the cause first.",
-      cta: "Book an assessment",
-      link: "Find your clinic",
-      announce: "Now open in Bulimba, with Saturday appointments from 8 am.",
-      reviews: {
-        google: { score: "4.9", count: "380 reviews" },
-        trustindex: "Verified reviews",
-        claims: "HICAPS claims on the spot",
-      },
-      slot: { label: "Free today, New Farm", times: ["3:40", "4:20", "5:50"], unit: "pm" },
-      clinics: [
-        { name: "New Farm", hours: "Today, 7 am to 7 pm" },
-        { name: "Paddington", hours: "Today, 7 am to 6 pm" },
-        { name: "Bulimba", hours: "Saturdays, 8 am to 1 pm" },
-      ],
-      image: { base: "/images/steps-tidewell", width: 1792, height: 2368 },
-    },
+    label: "Slide to compare before and after",
+    client: "Melbourne Entertainment Company",
+    hint: "Drag to compare. A real client site: yours is designed for your business.",
+    before: { label: "Before", base: "/images/local-lp/mec-desktop-before", alt: "The old Melbourne Entertainment Company homepage, archived in October 2023." },
+    after: { label: "After", base: "/images/local-lp/mec-desktop-after", alt: "The Melbourne Entertainment Company homepage today: a saxophonist playing to wedding guests on the dance floor." },
   },
   // Revision 51: the preview request. No form service yet, so it opens the visitor's email app,
   // the same as Contact. UNCONFIRMED: replace with the real form service.
@@ -772,7 +698,7 @@ export type Review = {
 export const reviews = {
   eyebrow: "What clients say",
   title: { solid: "Client reviews", outline: "and testimonials." },
-  intro: "Two minds. One big vision. This is what clients and teammates have said about working with us.",
+  intro: "This is what clients and teammates have said about working with us.",
   // 2026-11-22 (Graham): a still photo replaces the desk video (review-media.jpg, WebP 900/1440),
   // with a coded review overlay on top (quote mark, 5-star bubble, arrow, sparks). See Reviews.tsx.
   image: {
@@ -858,8 +784,10 @@ export type Plan = {
   image?: { base: string; w: number; h: number };
   action: string;
 };
+// Homepage prices are in USD; the Victoria landing page shows the same prices in AUD (Graham, 2026-12-29).
 const localProjectPrice = "$1,600";
-const localSubscriptionPrice = "$700";
+// Graham, 2026-12-29: the $1,600 site spread over 12 months, plus hosting, domain and 4 hours a month.
+const localSubscriptionPrice = "$299";
 
 export const pricing = {
   eyebrow: "Pricing",
@@ -871,23 +799,23 @@ export const pricing = {
     {
       id: "business", label: "For local businesses",
       plans: [
-        { id: "project", name: "Website project", fit: "A new site you can update yourself.", price: localProjectPrice, unit: "one-off starting price", action: startProject.label,
+        { id: "project", name: "Website project", fit: "A new site you can update yourself.", price: localProjectPrice, unit: "USD · one-off starting price", action: startProject.label,
           features: ["Up to six pages", "Mobile-friendly pages, speed and SEO basics", "Training on how to update your site", "30 days of fixes after launch"] },
-        { id: "subscription", name: "Website subscription", fit: "We build your site and look after it each month.", price: localSubscriptionPrice, unit: "per month · starting rate", action: startProject.label, featured: true,
+        { id: "subscription", name: "Website subscription", fit: "No upfront build cost. We build your site and look after it each month.", price: localSubscriptionPrice, unit: "USD per month · starting rate", action: startProject.label, featured: true,
           image: { base: "/images/card-design", w: 1280, h: 720 },
-          features: ["A custom website", "Monthly updates", "Hosting, backups and security", "A named contact you can email", "12-month minimum term"] },
-        { id: "adhoc", name: "Hourly website help", fit: "Book a single job when you need a hand.", price: "$25", unit: "per hour · starting rate", action: startProject.label,
+          features: ["A custom website", "Up to 4 hours of work a month: updates, news or blog posts", "Hosting, domain, maintenance and backups", "A named contact you can email", "12-month minimum term"] },
+        { id: "adhoc", name: "Hourly website help", fit: "Book a single job when you need a hand.", price: "$25", unit: "USD per hour · starting rate", action: startProject.label,
           features: ["Edits, fixes and new pages", "A quote before each job", "No ongoing contract"] },
       ],
     },
     {
       id: "agency", label: "For agencies",
       plans: [
-        { id: "overflow", name: "Overflow support", fit: "Send us the smaller client jobs your team needs help with.", price: "$15", unit: "per hour", action: startProject.label,
+        { id: "overflow", name: "Overflow support", fit: "Send us the smaller client jobs your team needs help with.", price: "$15", unit: "USD per hour", action: startProject.label,
           features: ["Content edits", "Bug fixes and maintenance", "Small development tasks", "Work delivered under your agency's name"] },
-        { id: "projects", name: "Agency website projects", fit: "We build or redesign sites under your agency's name.", price: "$1,600", unit: "per site · starting price", action: startProject.label,
+        { id: "projects", name: "Agency website projects", fit: "We build or redesign sites under your agency's name.", price: "$1,600", unit: "USD per site · starting price", action: startProject.label,
           features: ["Design to your agency's standards", "Development and launch", "Speed and SEO basics", "Handover through your usual process"] },
-        { id: "dedicated", name: "Dedicated designer or developer", fit: "A designer or developer from Webleta works with your team.", price: "$1,900", unit: "per month", action: startProject.label, featured: true,
+        { id: "dedicated", name: "Dedicated designer or developer", fit: "A designer or developer from Webleta works with your team.", price: "$1,900", unit: "USD per month", action: startProject.label, featured: true,
           image: { base: "/images/service-design", w: 1280, h: 853 },
           features: ["A named person on your team", "Uses your tools and joins your meetings", "Design, development and maintenance", "Adjust the support you need each month"] },
       ],
@@ -916,13 +844,11 @@ export const contact = {
   // socials_1_1.webp on webleta.com (Jasper to confirm it's him). Both are cut out, matched in
   // exposure and warmth, and set on one Seafoam backdrop with the same framing. Masters:
   // source-assets/team/ (512px PNG).
-  // Titles (Jasper, 2026-11-17, updated Revision 92): Project Manager and Technical Head. Both design and develop (the line
-  // says so); Graham also leads clients and strategy. The line claims no hand-off: true while the team is these two.
+  // Graham only, as Founder, with a line that allows for outside experts (Graham, 2026-12-29).
   people: {
-    line: "We design and develop every project ourselves.",
+    line: "We design and develop every project around your business.",
     members: [
-      { name: "Graham Orprecio", role: "Project Manager", photo: "/images/team-graham-256.webp" },
-      { name: "Jasper Diaz", role: "Technical Head", photo: "/images/team-jasper-256.webp" },
+      { name: "Graham Orprecio", role: "Founder", photo: "/images/team-graham-256.webp" },
     ],
   },
   image: { base: "/images/cta-shop", w: 1600, h: 900, alt: "A corner shop at dusk, its windows lit warm against a navy sky." },
@@ -1132,8 +1058,8 @@ export const faq = {
     {
       id: "cost", title: "Cost",
       items: [
-        { id: "cost", q: "How much does a website cost?", a: `A new Webleta website starts at ${localProjectPrice}, paid once. A subscription starts at ${localSubscriptionPrice} a month and includes updates and hosting. Either way, you see the full price before any work starts.` },
-        { id: "monthly", q: "Can I pay in instalments?", a: `Ask us about instalments for a one-off website project. If you’d prefer to pay monthly, subscriptions start at ${localSubscriptionPrice} a month and include a custom website, updates, hosting and backups. The minimum term is 12 months.` },
+        { id: "cost", q: "How much does a website cost?", a: `A new Webleta website starts at ${localProjectPrice} USD, paid once. A subscription starts at ${localSubscriptionPrice} USD a month and includes updates, hosting and your domain. Either way, you see the full price before any work starts.` },
+        { id: "monthly", q: "Can I pay in instalments?", a: `Ask us about instalments for a one-off website project. If you’d prefer to pay monthly, subscriptions start at ${localSubscriptionPrice} USD a month and include a custom website, updates, hosting, your domain and backups. The minimum term is 12 months.` },
         { id: "preview", q: "What is the free preview?", a: "The free preview is a real design of your new homepage, made before you pay anything. Send us your website, and if you like the preview we build the rest. If not, you owe us nothing." },
       ],
     },

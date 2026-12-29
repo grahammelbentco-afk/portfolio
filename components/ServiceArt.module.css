@@ -1,0 +1,674 @@
+/* Scenes for the Services tiles, from Graham's artboard. --u is one artboard pixel: the tile is
+   the size container (Services.module.css), small tiles are 392 wide there, wide ones 798.
+   It stops growing at 1px, and the scene stays on the tile's right edge. */
+.scene {
+  --u: min(100cqw / 392, 1px);
+  --shadow: 0 calc(14 * var(--u)) calc(28 * var(--u)) rgb(7 34 59 / 0.22);
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: -1;
+  width: calc(392 * var(--u));
+  color: var(--deep-water);
+  font-family: var(--font-body);
+  pointer-events: none;
+}
+
+.scene[data-scene="apps"],
+.scene[data-scene="social"] {
+  --u: min(100cqw / 798, 1px);
+  width: calc(798 * var(--u));
+}
+
+/* Phones: a wide tile is narrow, so its scene zooms to the right-hand part and sits above the copy. */
+@container service (max-width: 519px) {
+  .scene[data-scene="apps"],
+  .scene[data-scene="social"] {
+    --u: min(100cqw / 470, 1px);
+  }
+
+  .scene[data-scene="social"] {
+    top: 62px;
+  }
+}
+
+.scene b {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.scene i {
+  display: block;
+  height: calc(5 * var(--u));
+  border-radius: calc(3 * var(--u));
+  background: #c9d3da;
+}
+
+.scene small {
+  font-weight: 400;
+}
+
+/* ---- Shared pieces ---- */
+.tick {
+  flex: none;
+  fill: none;
+  stroke: var(--white);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tick circle {
+  stroke: none;
+}
+
+.cursor {
+  --who: var(--deep-water);
+  position: absolute;
+}
+
+.cursor svg {
+  display: block;
+  width: calc(18 * var(--u));
+  height: calc(21 * var(--u));
+  fill: var(--who);
+  stroke: var(--white);
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+}
+
+.cursor span {
+  position: absolute;
+  top: calc(15 * var(--u));
+  left: calc(12 * var(--u));
+  padding: calc(4 * var(--u)) calc(8 * var(--u));
+  border-radius: calc(5 * var(--u));
+  background: var(--who);
+  color: var(--white);
+  font-size: calc(11 * var(--u));
+  font-weight: 700;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+/* ---- SEO ---- */
+.map {
+  position: absolute;
+  top: calc(22 * var(--u));
+  left: calc(259 * var(--u));
+  padding: calc(7 * var(--u));
+  border-radius: calc(7 * var(--u));
+  background: var(--white);
+  box-shadow: var(--shadow);
+  transform: rotate(4deg);
+}
+
+.map img {
+  display: block;
+  width: calc(100 * var(--u));
+  height: calc(230 * var(--u));
+  border-radius: calc(3 * var(--u));
+  object-fit: cover;
+  object-position: 40% center;
+}
+
+.search {
+  position: absolute;
+  top: calc(155 * var(--u));
+  left: calc(170 * var(--u));
+  display: flex;
+  align-items: center;
+  gap: calc(8 * var(--u));
+  padding: calc(9 * var(--u)) calc(16 * var(--u)) calc(9 * var(--u)) calc(12 * var(--u));
+  border-radius: calc(20 * var(--u));
+  background: var(--deep-water);
+  box-shadow: var(--shadow);
+  color: var(--white);
+  font-size: calc(13 * var(--u));
+  font-weight: 600;
+  white-space: nowrap;
+  transform: rotate(-3deg);
+}
+
+.search svg {
+  width: calc(14 * var(--u));
+  height: calc(14 * var(--u));
+  fill: none;
+  stroke: var(--seafoam);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+/* ---- Email ---- */
+.trail {
+  position: absolute;
+  top: calc(46 * var(--u));
+  left: calc(150 * var(--u));
+  width: calc(120 * var(--u));
+  height: calc(70 * var(--u));
+  fill: none;
+  stroke: var(--seafoam);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 1 8;
+}
+
+.plane {
+  position: absolute;
+  top: calc(84 * var(--u));
+  left: calc(118 * var(--u));
+  width: calc(42 * var(--u));
+  height: calc(36 * var(--u));
+  transform: scaleX(-1) rotate(-14deg);
+}
+
+.envelope {
+  position: absolute;
+  top: calc(28 * var(--u));
+  left: calc(252 * var(--u));
+  width: calc(104 * var(--u));
+  height: calc(96 * var(--u));
+  filter: drop-shadow(0 calc(10 * var(--u)) calc(14 * var(--u)) rgb(0 0 0 / 0.35));
+  transform: rotate(5deg);
+}
+
+.flap,
+.pocket {
+  position: absolute;
+  left: 0;
+  width: calc(104 * var(--u));
+}
+
+.flap {
+  top: calc(9 * var(--u));
+  height: calc(36 * var(--u));
+}
+
+.pocket {
+  top: calc(37 * var(--u));
+  height: calc(59 * var(--u));
+}
+
+.letter {
+  position: absolute;
+  top: 0;
+  left: calc(10 * var(--u));
+  width: calc(84 * var(--u));
+  height: calc(72 * var(--u));
+  padding: calc(10 * var(--u)) calc(9 * var(--u));
+  border-radius: calc(6 * var(--u));
+  background: var(--white);
+}
+
+.letter b {
+  display: block;
+  margin-bottom: calc(7 * var(--u));
+  font-size: calc(12 * var(--u));
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.letter i {
+  height: calc(4 * var(--u));
+}
+
+.letter i + i {
+  width: 64%;
+  margin-top: calc(4 * var(--u));
+}
+
+.badge {
+  position: absolute;
+  top: calc(58 * var(--u));
+  left: calc(340 * var(--u));
+  display: grid;
+  place-items: center;
+  width: calc(24 * var(--u));
+  height: calc(24 * var(--u));
+  border-radius: 50%;
+  background: #ff5a47;
+  font-size: calc(13 * var(--u));
+  font-weight: 700;
+  line-height: 1;
+}
+
+.again {
+  position: absolute;
+  top: calc(198 * var(--u));
+  left: calc(238 * var(--u));
+  display: flex;
+  align-items: center;
+  gap: calc(8 * var(--u));
+  padding: calc(9 * var(--u)) calc(13 * var(--u)) calc(9 * var(--u)) calc(10 * var(--u));
+  border-radius: calc(10 * var(--u));
+  background: #ffb91f;
+  box-shadow: var(--shadow);
+  font-size: calc(13 * var(--u));
+  font-weight: 700;
+  line-height: 1.15;
+  white-space: nowrap;
+  transform: rotate(-4deg);
+}
+
+.again .tick {
+  width: calc(22 * var(--u));
+  height: calc(22 * var(--u));
+}
+
+.again circle {
+  fill: var(--deep-water);
+}
+
+/* ---- Web applications ---- */
+.picker {
+  position: absolute;
+  top: calc(34 * var(--u));
+  left: calc(506 * var(--u));
+  width: calc(240 * var(--u));
+  padding: calc(18 * var(--u));
+  border-radius: calc(14 * var(--u));
+  background: var(--white);
+  box-shadow: var(--shadow);
+  transform: rotate(3deg);
+}
+
+.pickerTitle {
+  display: block;
+  font-size: calc(22 * var(--u));
+  line-height: 1;
+}
+
+.days {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: calc(3 * var(--u));
+  margin-top: calc(12 * var(--u));
+}
+
+.days span {
+  display: grid;
+  justify-items: center;
+  gap: calc(2 * var(--u));
+  padding: calc(6 * var(--u)) 0;
+  border-radius: calc(8 * var(--u));
+  font-size: calc(15 * var(--u));
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.days span[data-on] {
+  background: var(--seafoam);
+}
+
+.days small {
+  color: #4a5d6b;
+  font-size: calc(11 * var(--u));
+}
+
+.times {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: calc(6 * var(--u));
+  margin-top: calc(10 * var(--u));
+}
+
+.times span {
+  padding: calc(9 * var(--u)) 0;
+  border-radius: calc(8 * var(--u));
+  background: #eef3f5;
+  font-size: calc(13 * var(--u));
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.times span[data-on] {
+  background: #087a70;
+  color: var(--white);
+}
+
+.booked {
+  position: absolute;
+  top: calc(178 * var(--u));
+  left: calc(352 * var(--u));
+  display: flex;
+  align-items: center;
+  gap: calc(11 * var(--u));
+  padding: calc(13 * var(--u)) calc(18 * var(--u)) calc(13 * var(--u)) calc(14 * var(--u));
+  border-radius: calc(11 * var(--u));
+  background: var(--deep-water);
+  box-shadow: var(--shadow);
+  color: var(--white);
+  font-size: calc(15 * var(--u));
+  font-weight: 700;
+  line-height: 1.1;
+  white-space: nowrap;
+  transform: rotate(-4deg);
+}
+
+.booked .tick {
+  width: calc(28 * var(--u));
+  height: calc(28 * var(--u));
+}
+
+.booked circle {
+  fill: #087a70;
+}
+
+.booked small {
+  display: block;
+  margin-top: calc(3 * var(--u));
+  color: var(--seafoam);
+  font-size: calc(12 * var(--u));
+}
+
+.client {
+  --who: #e02d25;
+  top: calc(162 * var(--u));
+  left: calc(724 * var(--u));
+}
+
+/* ---- Social ---- */
+.post {
+  position: absolute;
+  top: calc(20 * var(--u));
+  left: calc(520 * var(--u));
+  width: calc(216 * var(--u));
+  padding: calc(13 * var(--u));
+  border-radius: calc(16 * var(--u));
+  background: var(--white);
+  box-shadow: var(--shadow);
+  transform: rotate(4deg);
+}
+
+.postHead {
+  display: flex;
+  align-items: center;
+  gap: calc(9 * var(--u));
+  font-size: calc(13 * var(--u));
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.postHead small {
+  display: block;
+  margin-top: calc(3 * var(--u));
+  color: #4a5d6b;
+  font-size: calc(11 * var(--u));
+}
+
+.avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: calc(32 * var(--u));
+  height: calc(32 * var(--u));
+  border-radius: 50%;
+  background: var(--deep-water);
+}
+
+.avatar svg {
+  width: calc(16 * var(--u));
+  height: calc(16 * var(--u));
+  fill: var(--seafoam);
+}
+
+.postArt {
+  position: relative;
+  height: calc(104 * var(--u));
+  margin-top: calc(10 * var(--u));
+  overflow: hidden;
+  border-radius: calc(10 * var(--u));
+  background: #ffb91f;
+}
+
+.postArt::before,
+.postArt::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+}
+
+.postArt::before {
+  right: calc(-22 * var(--u));
+  bottom: calc(-34 * var(--u));
+  width: calc(112 * var(--u));
+  height: calc(112 * var(--u));
+  background: #ff5a47;
+}
+
+.postArt::after {
+  right: calc(46 * var(--u));
+  bottom: calc(-26 * var(--u));
+  width: calc(64 * var(--u));
+  height: calc(64 * var(--u));
+  background: var(--seafoam);
+}
+
+.postArt b {
+  position: absolute;
+  top: calc(13 * var(--u));
+  left: calc(13 * var(--u));
+  z-index: 1;
+  font-size: calc(23 * var(--u));
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.postActions {
+  display: flex;
+  align-items: center;
+  gap: calc(12 * var(--u));
+  margin-top: calc(10 * var(--u));
+}
+
+.postActions svg {
+  width: calc(20 * var(--u));
+  height: calc(20 * var(--u));
+  fill: none;
+  stroke: var(--deep-water);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.postActions svg[data-heart] {
+  width: calc(21 * var(--u));
+  height: calc(21 * var(--u));
+  fill: #e02d25;
+  stroke: none;
+}
+
+.visit {
+  display: block;
+  margin-top: calc(10 * var(--u));
+  padding: calc(9 * var(--u)) 0;
+  border-radius: calc(9 * var(--u));
+  background: var(--deep-water);
+  color: var(--white);
+  font-size: calc(13 * var(--u));
+  font-weight: 700;
+  line-height: 1.1;
+  text-align: center;
+}
+
+.comment {
+  position: absolute;
+  top: calc(94 * var(--u));
+  left: calc(358 * var(--u));
+  display: flex;
+  align-items: center;
+  gap: calc(10 * var(--u));
+  padding: calc(11 * var(--u)) calc(17 * var(--u)) calc(11 * var(--u)) calc(12 * var(--u));
+  border-radius: calc(18 * var(--u)) calc(18 * var(--u)) calc(5 * var(--u)) calc(18 * var(--u));
+  background: var(--seafoam);
+  box-shadow: var(--shadow);
+  font-size: calc(14 * var(--u));
+  font-weight: 700;
+  line-height: 1.25;
+  white-space: nowrap;
+  transform: rotate(-4deg);
+}
+
+.comment svg {
+  flex: none;
+  width: calc(34 * var(--u));
+  height: calc(34 * var(--u));
+}
+
+.follower {
+  --who: #5b45c9;
+  top: calc(226 * var(--u));
+  left: calc(706 * var(--u));
+}
+
+/* ---- Content ---- */
+.article {
+  position: absolute;
+  top: calc(22 * var(--u));
+  left: calc(204 * var(--u));
+  display: grid;
+  gap: calc(7 * var(--u));
+  width: calc(148 * var(--u));
+  padding: calc(14 * var(--u)) calc(15 * var(--u)) calc(15 * var(--u));
+  border-radius: calc(9 * var(--u));
+  background: var(--white);
+  box-shadow: var(--shadow);
+  transform: rotate(4deg);
+}
+
+.article b {
+  margin-bottom: calc(4 * var(--u));
+  font-size: calc(18 * var(--u));
+  line-height: 1.05;
+  white-space: nowrap;
+}
+
+.article i {
+  height: calc(6 * var(--u));
+}
+
+.article i:nth-of-type(2) {
+  width: 80%;
+  height: calc(11 * var(--u));
+  background: var(--seafoam);
+}
+
+.article i:nth-of-type(3) {
+  width: 58%;
+}
+
+.writer {
+  top: calc(112 * var(--u));
+  left: calc(298 * var(--u));
+}
+
+/* ---- Mobile: the phone runs off the tile's bottom edge at any tile height ---- */
+.phone {
+  position: absolute;
+  top: calc(34 * var(--u));
+  bottom: calc(-24 * var(--u));
+  left: calc(250 * var(--u));
+  width: calc(118 * var(--u));
+  padding: calc(7 * var(--u));
+  border-radius: calc(24 * var(--u));
+  background: var(--deep-water);
+  box-shadow: var(--shadow);
+  transform: rotate(5deg);
+}
+
+.phoneScreen {
+  position: relative;
+  height: 100%;
+  padding: calc(26 * var(--u)) calc(9 * var(--u)) 0;
+  border-radius: calc(18 * var(--u));
+  background: var(--white);
+}
+
+.phoneScreen::before {
+  content: "";
+  position: absolute;
+  top: calc(7 * var(--u));
+  left: calc(34 * var(--u));
+  width: calc(36 * var(--u));
+  height: calc(9 * var(--u));
+  border-radius: calc(5 * var(--u));
+  background: var(--deep-water);
+}
+
+.phoneScreen b {
+  display: block;
+  font-size: calc(16 * var(--u));
+  line-height: 1.05;
+}
+
+.phoneHero {
+  display: grid;
+  place-items: center;
+  height: calc(52 * var(--u));
+  margin: calc(9 * var(--u)) 0 calc(10 * var(--u));
+  border-radius: calc(9 * var(--u));
+  background: var(--seafoam);
+}
+
+.phoneHero svg {
+  width: calc(24 * var(--u));
+  height: calc(24 * var(--u));
+  fill: #087a70;
+}
+
+.phoneScreen i + i {
+  width: 65%;
+  margin-top: calc(6 * var(--u));
+}
+
+.phoneButton {
+  display: block;
+  margin-top: calc(11 * var(--u));
+  padding: calc(8 * var(--u)) 0;
+  border-radius: calc(8 * var(--u));
+  background: #087a70;
+  color: var(--white);
+  font-size: calc(12 * var(--u));
+  font-weight: 700;
+  line-height: 1.1;
+  text-align: center;
+}
+
+.phoneBlock {
+  display: block;
+  height: calc(60 * var(--u));
+  margin-top: calc(10 * var(--u));
+  border-radius: calc(9 * var(--u));
+  background: #eef3f5;
+}
+
+/* Quarter-width tiles on small laptops: the copy keeps its size while the scene shrinks, so the
+   pieces that sat beside the copy move above it. */
+@container service (max-width: 339px) {
+  .map img {
+    height: calc(104 * var(--u));
+  }
+
+  .search {
+    top: calc(116 * var(--u));
+  }
+
+  .again {
+    top: calc(136 * var(--u));
+    left: calc(244 * var(--u));
+  }
+
+  .phone {
+    left: calc(262 * var(--u));
+  }
+}
+
+@container service (min-width: 520px) and (max-width: 659px) {
+  .booked {
+    top: calc(166 * var(--u));
+    left: calc(388 * var(--u));
+  }
+}

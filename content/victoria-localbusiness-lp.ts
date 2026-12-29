@@ -20,7 +20,7 @@ export const lp = {
     },
     {
       q: "How much does a website cost?",
-      a: "A new website starts at $1,600 AUD, paid once, or from $700 a month on a subscription that includes hosting and updates.",
+      a: "A new website starts at $2,460 AUD, paid once, or from $460 AUD a month on a subscription that includes hosting, your domain and updates.",
     },
     {
       q: "How long does it take?",
