@@ -1,20 +1,19 @@
 import { linkProps, services, type DeviceStage, type PlatformLogo, type ServiceTile } from "@/content/homepage";
 import Eyebrow from "./Eyebrow";
+import ServiceArt from "./ServiceArt";
 import ServiceIcon from "./ServiceIcon";
 import { BookingApp, Dashboard, Mark } from "./ServiceScreens";
 import styles from "./Services.module.css";
 
 /**
- * Services (Revision 40): Graham's colour-blocked bento reference, made ours.
+ * Services: a colour-blocked bento (Revision 40; Graham's plain-colour cards, 2026-12-29).
  *
- *   Core services lead (Notion: web design/development first, then web apps and SEO):
- *   [ SEO, Ochre (5)          ][ Website design and development (hero, Aqua, 7) ]
- *   [ Web applications (5)    ][   real build scene, tech logos                 ]
- *   [ Email ][ Social ][ Content ][ Mobile ]   supporting services, shorter row
- *   [ Not sure where to start? (full-width Deep Water strip)                   ]
+ *   [ Website design and        ][ SEO ][ Email ]
+ *   [ development (build scene) ][ Web applications ]
+ *   [ Social media marketing    ][ Content ][ Mobile ]
  *
- * Photo tiles show existing photos in duotone (luminosity over the tile colour). Email and
- * Mobile put coded screens on the blank-screen laptop and phone photos.
+ * The lead tile keeps its real-photo build scene. The others are one plain colour with a dot
+ * grid and a coded scene (ServiceArt.tsx).
  */
 
 const SCREENS = { dashboard: Dashboard, app: BookingApp };
@@ -25,7 +24,7 @@ function Logos({ logos }: { logos: PlatformLogo[] }) {
     <ul className={styles.logos} aria-label={`Works with ${logos.map((l) => l.name).join(", ")}`}>
       {logos.map((l) => (
         <li key={l.name} title={l.name}>
-          <Mark src={l.file} colour={l.colour} />
+          {l.fullColour ? <img src={l.file} width={19} height={19} alt="" loading="lazy" decoding="async" /> : <Mark src={l.file} colour={l.colour} />}
         </li>
       ))}
     </ul>
@@ -134,23 +133,8 @@ function Tile({ t }: { t: ServiceTile }) {
   const Screen = t.ui ? SCREENS[t.ui] : null;
   return (
     <li className={styles.tile} data-colour={t.colour} data-slot={t.slot} data-service={t.id} data-light-corner={t.lightCorner ? "true" : undefined}>
-      {t.photo && (
-        <div className={styles.box}>
-          <img
-            className={styles.photo}
-            src={`${t.photo.base}-720.webp`}
-            srcSet={`${t.photo.base}-720.webp 720w, ${t.photo.base}-1280.webp 1280w`}
-            sizes={t.slot === "hero" ? "(min-width: 1024px) 50vw, 100vw" : "(min-width: 1024px) 25vw, 100vw"}
-            width={720}
-            height={720}
-            alt={t.photo.alt}
-            loading="lazy"
-            decoding="async"
-            style={t.photo.position ? { objectPosition: t.photo.position } : undefined}
-          />
-        </div>
-      )}
       {t.art === "build" && <BuildArt />}
+      {t.art && t.art !== "build" && <ServiceArt scene={t.art} />}
       {t.stage && Screen && (
         <Stage stage={t.stage}>
           <Screen />
