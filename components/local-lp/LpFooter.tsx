@@ -23,11 +23,11 @@ export default function LpFooter() {
             <ul>
               <li><a href={`mailto:${lp.email}`}>{lp.email}</a></li>
             </ul>
-            <p className={s.soc}><a href="https://www.facebook.com/webleta" aria-label="Webleta on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z" /></svg></a><a href="https://www.instagram.com/webleta" aria-label="Webleta on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="3" width={18} height={18} rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.3" cy="6.7" r=".6" /></svg></a></p>
+            <p className={s.soc}><a href="https://www.facebook.com/webleta" target="_blank" rel="noopener noreferrer" aria-label="Webleta on Facebook (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z" /></svg></a><a href="https://www.instagram.com/webleta" target="_blank" rel="noopener noreferrer" aria-label="Webleta on Instagram (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="3" width={18} height={18} rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.3" cy="6.7" r=".6" /></svg></a></p>
           </div>
         </div>
         <div className={s.btm}>
-          <p>© 2026 Webleta <a href="/privacy/">Privacy Policy</a></p>
+          <p>© 2026 Webleta <a href="/privacy/" target="_blank" rel="noopener">Privacy Policy<span className="sr-only"> (opens in a new tab)</span></a></p>
           <a className={s.top} href="#main">Back to top <span aria-hidden="true">↑</span></a>
         </div>
       </div>

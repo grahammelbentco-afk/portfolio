@@ -5,8 +5,8 @@ import { useSlider } from "../useSlider";
 import { cx, s } from "./styles";
 
 /**
- * A problem card's two pictures. On phone and tablet they sit on top of each other and drag to
- * compare; on desktop the wrapper disappears (display: contents) and they stay one above the other.
+ * A problem and its fix. On phone and tablet the two pictures sit on top of each other and drag to
+ * compare; on desktop the wrapper disappears (display: contents) and each is a card of its own.
  */
 export default function Compare({ label, children }: { label: string; children: ReactNode }) {
   const { box, pos, setPos, drag } = useSlider();

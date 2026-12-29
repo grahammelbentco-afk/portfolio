@@ -1,7 +1,39 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Spark } from "./icons";
 import { cx, s } from "./styles";
 
+gsap.registerPlugin(ScrollTrigger);
+
 export default function Steps() {
+  const steps = useRef<HTMLOListElement>(null);
+
+  useEffect(() => {
+    const list = steps.current;
+    if (!list) return;
+
+    const motion = gsap.matchMedia();
+    motion.add("(prefers-reduced-motion: no-preference)", () => {
+      const items = Array.from(list.children);
+      const highlight = ({ progress, isActive }: ScrollTrigger) => {
+        const index = Math.floor(progress * items.length);
+        items.forEach((item, i) => item.toggleAttribute("data-active", isActive && i === index));
+      };
+      ScrollTrigger.create({
+        trigger: list,
+        start: "top 90%",
+        end: "bottom 30%",
+        onUpdate: highlight,
+        onToggle: highlight,
+      });
+      return () => items.forEach(item => item.removeAttribute("data-active"));
+    });
+    return () => motion.revert();
+  }, []);
+
   return (
     <section className={cx("sec tint")}>
       <div className={s.in}>
@@ -9,7 +41,7 @@ export default function Steps() {
           <p className={s.eyebrow}><Spark />How it works</p>
           <h2>Free preview <span className={s.ol}>before you pay</span></h2>
         </div>
-        <ol className={s.steps}>
+        <ol ref={steps} className={s.steps}>
           <li>
             <span className={s.n} aria-hidden="true"><b>1</b><img src="/images/card-design-720.webp" alt="" loading="lazy" decoding="async" /></span>
             <div>
