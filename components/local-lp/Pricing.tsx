@@ -17,7 +17,7 @@ export default function Pricing() {
               <p className={s.tab}>Recommended</p>
               <h3>Website project</h3>
               <p className={s.for}>A new site you can update yourself.</p>
-              <p className={s.amt}><small>From</small>{" "}<b>$1,600</b><span /></p>
+              <p className={s.amt}><small>From</small>{" "}<b>$2,460</b><span /></p>
               <p className={s.min}>AUD, one-off</p>
               <a className={s.btn} href="#preview">Get my free preview</a>
             </div>
@@ -34,17 +34,17 @@ export default function Pricing() {
           <article className={s.pc}>
             <div className={s.top}>
               <h3>Website subscription</h3>
-              <p className={s.for}>We build it and look after it each month.</p>
-              <p className={s.amt}><small>From</small>{" "}<b>$700</b><span>/month</span></p>
-              <p className={s.min}>AUD. Minimum from $8,400 over 12 months</p>
+              <p className={s.for}>No upfront build cost. We build it and look after it each month.</p>
+              <p className={s.amt}><small>From</small>{" "}<b>$460</b><span>/month</span></p>
+              <p className={s.min}>AUD. Minimum from $5,520 over 12 months</p>
               <a className={cx("btn line")} href="#preview">Get my free preview</a>
             </div>
             <div className={s.pbd}>
               <h4>If you’d rather we look after it</h4>
               <ul>
                 <li><Tick />A custom website</li>
-                <li><Tick />Monthly updates</li>
-                <li><Tick />Hosting, backups and security</li>
+                <li><Tick />Up to 4 hours of work a month: updates, news or blog posts</li>
+                <li><Tick />Hosting, domain, maintenance and backups</li>
                 <li className={s.term}><Clock />12-month minimum term</li>
               </ul>
             </div>

@@ -355,9 +355,19 @@
 /* Wide screens: the featured plan's features run in two columns, so the panel (and the two
    plans beside it) stay short. */
 @media (min-width: 960px) {
+  /* Text columns, not grid rows: a feature that wraps never opens a gap in the other column. */
   .plan[data-featured] .features {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    display: block;
+    columns: 2;
     column-gap: var(--s-4);
+  }
+
+  .plan[data-featured] .features li {
+    break-inside: avoid;
+  }
+
+  .plan[data-featured] .features li + li {
+    margin-top: 6px;
   }
 }
 

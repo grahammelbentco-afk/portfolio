@@ -132,19 +132,6 @@
   filter: saturate(1.2) brightness(1.06) contrast(1.04);
 }
 
-/* Revision 104 (Graham: real photos, his reference's tinted look): the photo's luminosity over
-   the tile colour, at partial strength so the colour stays bright (his R98 "more pop").
-   Scoped to this grid; Industries reuses .photo with its own duotone. */
-[data-services-bento] .box {
-  background: var(--c);
-}
-
-[data-services-bento] .photo {
-  filter: grayscale(1) contrast(1.1) brightness(1.05);
-  mix-blend-mode: luminosity;
-  opacity: 0.75;
-}
-
 /* Readability: the tile colour deepens toward the text at the bottom. */
 .tile:has(.box)::after {
   content: "";
@@ -423,7 +410,7 @@
    are the light tiles, Aqua the one teal. */
 /* Below 1200px a quarter-width tile is too narrow for two-line copy, so laptops keep the
    two-column stack (every subtext stays at two lines, Jasper). */
-@media (min-width: 1024px) and (max-width: 1199px) {
+@media (min-width: 640px) and (max-width: 1199px) {
   .bento[data-services-bento] {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-rows: none;
@@ -431,8 +418,8 @@
       "hero hero"
       "wide wide"
       "a b"
-      "d e"
-      "c c";
+      "d d"
+      "e c";
   }
 }
 
@@ -451,32 +438,6 @@
   [data-services-bento] .tile[data-slot="hero"] {
     min-height: 0;
   }
-}
-
-[data-services-bento] .tile[data-colour="ember"] { --c: color-mix(in srgb, var(--ember) 55%, var(--coral-clay)); }
-[data-services-bento] .tile[data-colour="navy"] { --c: var(--deep-water); }
-[data-services-bento] .tile[data-colour="harbour"] { --c: var(--harbour); }
-[data-services-bento] .tile[data-colour="ochre"] { --c: #f5b72a; --ink: var(--deep-water); }
-[data-services-bento] .tile[data-colour="shell"] { --c: #efe6d8; --ink: var(--deep-water); }
-
-/* The colour leads, the photo shows through it. */
-[data-services-bento] .photo {
-  opacity: 0.55;
-}
-
-[data-services-bento] .tile[data-colour="navy"] .photo,
-[data-services-bento] .tile[data-colour="harbour"] .photo {
-  opacity: 0.7;
-}
-
-/* The hero's old light-aqua wash gives way to the tile's own colour deepening under the text. */
-[data-services-bento] .tile[data-slot="hero"]:has(.box)::after {
-  background: linear-gradient(
-    to top,
-    color-mix(in srgb, var(--c) 80%, #051a2d) 0%,
-    color-mix(in srgb, var(--c) 70%, transparent) 34%,
-    transparent 62%
-  );
 }
 
 [data-services-bento] .name {
@@ -759,93 +720,11 @@
   .code { display: none; }
 }
 
-/* R106 (Jasper): Social leaves Aqua, too close to the Seafoam hero above it, for the brand's
-   Kelp green; white type on it. */
-[data-services-bento] .tile[data-colour="kelp"] {
-  --c: var(--kelp);
-  --ink: var(--white);
-}
-
 /* Wide hero on tablets and small laptops: the text keeps to the left half, the scene the right. */
 @media (min-width: 640px) and (max-width: 1199px) {
   [data-services-bento] .tile[data-slot="hero"] .bottom {
     max-width: 50%;
   }
-}
-
-/* 2026-11-22 (Graham: "identical color to" the Benefits cards, "so they look uniform").
-   Each supporting tile takes the matching Benefits card's gradient field (copied from
-   Benefits.module.css .card[data-colour] .stage, keep the two in step), with --c set to the
-   gradient's deep end for the readability fade. The photo shows through faintly in
-   luminosity, film grain on top as on the cards, and tiles lift on hover. The hero stays
-   Seafoam (the title's highlight colour). Tiles: apps Dusk, SEO Ochre, email Harbour,
-   social Kelp, content Navy, mobile Coral. */
-[data-services-bento] .tile[data-colour="dusk"] {
-  --g: radial-gradient(85% 65% at 90% 5%, var(--shell) 0%, transparent 70%), /* taste-skill-ignore: Benefits card gradient */
-    linear-gradient(170deg, color-mix(in srgb, var(--dusk-violet) 70%, var(--shell)) 0%, var(--dusk-violet) 50%, color-mix(in srgb, var(--dusk-violet) 55%, var(--deep-water)) 100%); /* taste-skill-ignore: Benefits card gradient */
-  --c: color-mix(in srgb, var(--dusk-violet) 55%, var(--deep-water));
-}
-
-[data-services-bento] .tile[data-colour="ochre"] {
-  --g: radial-gradient(90% 70% at 15% 0%, color-mix(in srgb, var(--ochre) 45%, white) 0%, transparent 70%), /* taste-skill-ignore: Benefits card gradient */
-    linear-gradient(165deg, #f7c548 0%, #f0a81c 45%, color-mix(in srgb, var(--ember) 75%, var(--coral-clay)) 100%); /* taste-skill-ignore: Benefits card gradient */
-  --c: #f0a81c;
-  --ink: var(--deep-water);
-}
-
-[data-services-bento] .tile[data-colour="harbour"] {
-  --g: radial-gradient(90% 70% at 15% 0%, color-mix(in srgb, var(--aqua) 70%, var(--harbour)) 0%, transparent 72%), /* taste-skill-ignore: Benefits card gradient */
-    linear-gradient(165deg, var(--harbour) 0%, color-mix(in srgb, var(--harbour) 60%, var(--deep-water)) 55%, var(--deep-water) 100%); /* taste-skill-ignore: Benefits card gradient */
-  --c: var(--deep-water);
-}
-
-[data-services-bento] .tile[data-colour="kelp"] {
-  --g: radial-gradient(110% 75% at 12% 0%, #2c6b52 0%, transparent 62%), /* taste-skill-ignore: Benefits card gradient */
-    radial-gradient(90% 70% at 100% 100%, #0e4245 0%, transparent 68%), /* taste-skill-ignore: Benefits card gradient */
-    linear-gradient(165deg, #173a2e 0%, #0c211a 55%, #06120e 100%); /* taste-skill-ignore: Benefits card gradient */
-  --c: #0c211a;
-}
-
-[data-services-bento] .tile[data-colour="navy"] {
-  --g: radial-gradient(75% 55% at 15% 4%, color-mix(in srgb, var(--ochre) 55%, transparent) 0%, transparent 70%), /* taste-skill-ignore: Benefits card gradient */
-    linear-gradient(170deg, color-mix(in srgb, var(--harbour) 35%, var(--deep-water)) 0%, var(--deep-water) 50%, var(--abyss) 100%); /* taste-skill-ignore: Benefits card gradient */
-  --c: var(--abyss);
-}
-
-[data-services-bento] .tile[data-colour="coral"] {
-  --g: radial-gradient(90% 70% at 15% 0%, color-mix(in srgb, var(--ember) 85%, white) 0%, transparent 70%), /* taste-skill-ignore: Benefits card gradient */
-    linear-gradient(165deg, var(--ember) 0%, var(--coral-clay) 52%, var(--signal-red-deep) 100%); /* taste-skill-ignore: Benefits card gradient */
-  --c: var(--signal-red-deep);
-}
-
-[data-services-bento] .tile:not([data-slot="hero"]),
-[data-services-bento] .tile:not([data-slot="hero"]) .box {
-  background: var(--g, var(--c));
-}
-
-[data-services-bento] .tile:not([data-slot="hero"]) .photo {
-  filter: grayscale(1) contrast(1.2) brightness(1.05);
-  opacity: 0.4;
-}
-
-[data-services-bento] .tile:not([data-slot="hero"]):has(.box)::after {
-  background: linear-gradient(
-    to top,
-    color-mix(in srgb, var(--c) 85%, transparent) 0%,
-    color-mix(in srgb, var(--c) 50%, transparent) 32%,
-    transparent 60%
-  );
-}
-
-/* Film grain, as on the Benefits cards. */
-[data-services-bento] .tile:not([data-slot="hero"]) .box::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  opacity: 0.09;
-  mix-blend-mode: overlay;
-  pointer-events: none;
 }
 
 [data-services-bento] .tile {
@@ -859,4 +738,67 @@
     transform: translateY(-6px);
     box-shadow: 0 26px 48px -22px color-mix(in srgb, var(--c) 75%, transparent);
   }
+}
+
+/* ---- Plain-colour tiles (Graham's artboard, 2026-12-29) ----
+   Every tile but the hero: one flat colour, a dot grid and a coded scene (ServiceArt). The tile
+   is the size container, so its type and scene scale together; --t is one artboard pixel. */
+[data-services-bento] .tile:not([data-slot="hero"]) {
+  --dot: rgb(255 255 255 / 0.24);
+  container: service / inline-size;
+  background: radial-gradient(circle, var(--dot) 1.3px, transparent 1.6px) 0 0 / 19px 19px var(--c);
+}
+
+[data-services-bento] .tile[data-service="seo"] { --c: #ffb91f; --ink: var(--deep-water); --dot: rgb(7 34 59 / 0.2); }
+[data-services-bento] .tile[data-service="email"] { --c: var(--deep-water); }
+[data-services-bento] .tile[data-service="apps"] { --c: #6b46ff; }
+[data-services-bento] .tile[data-service="social"] { --c: #00806d; }
+[data-services-bento] .tile[data-service="content"] { --c: #1767f2; }
+[data-services-bento] .tile[data-service="mobile"] { --c: #e02d25; }
+
+[data-services-bento] .tile:not([data-slot="hero"]) .content {
+  --t: min(100cqw / 392, 1px);
+}
+
+@container service (min-width: 520px) {
+  [data-services-bento] .tile:is([data-slot="wide"], [data-slot="d"]) .content {
+    --t: min(100cqw / 798, 1px);
+  }
+}
+
+[data-services-bento] .tile:not([data-slot="hero"]) .name {
+  font-size: max(1.35rem, calc(30 * var(--t)));
+}
+
+[data-services-bento] .tile:not([data-slot="hero"]) .text {
+  max-width: none;
+  font-size: max(0.8125rem, calc(14.5 * var(--t)));
+  line-height: 1.45;
+  white-space: pre-line;
+}
+
+[data-services-bento] .tile:not([data-slot="hero"]) .icon {
+  background: rgb(255 255 255 / 0.18);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.28);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+[data-services-bento] .tile[data-light-corner] .icon {
+  background: rgb(255 255 255 / 0.5);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.7);
+}
+
+[data-services-bento] .tile:not([data-slot="hero"]) .logos li {
+  box-shadow: 0 1px 4px rgb(7 34 59 / 0.16);
+}
+
+/* Phones: the wide tiles stack their scene above the copy. */
+@media (max-width: 639px) {
+  [data-services-bento] .tile[data-slot="wide"] { min-height: 340px; }
+  [data-services-bento] .tile[data-slot="d"] { min-height: 400px; }
+}
+
+@media (min-width: 640px) and (max-width: 1199px) {
+  [data-services-bento] .tile[data-slot="wide"] { min-height: 300px; }
 }

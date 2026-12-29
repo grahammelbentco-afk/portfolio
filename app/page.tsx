@@ -37,6 +37,9 @@ const built: Record<string, () => React.JSX.Element> = {
   contact: Contact,
 };
 
+/** Sections switched off for now. Remove an id to show it again. "growth" is After launch (Graham, 2026-12-29). */
+const hidden = new Set(["growth"]);
+
 /**
  * Organisation and website structured data (SEO pass, 2026-11-23). The FAQ section adds its own
  * FAQPage block. No address: the business base isn't stated on the site (Jasper, 2026-11-22).
@@ -85,7 +88,7 @@ export default function HomePage() {
       <Header />
       <main id="main" tabIndex={-1} data-menu-inert>
         <Hero />
-        {sections.map((section) => {
+        {sections.filter((section) => !hidden.has(section.id)).map((section) => {
           const Built = built[section.id];
           return Built ? <Built key={section.id} /> : <PlaceholderSection key={section.id} section={section} />;
         })}

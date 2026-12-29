@@ -155,6 +155,15 @@ export default function About() {
               {about.people.map((p) => (
                 <li key={p.label}>
                   <a href={p.href} {...(p.external ? { target: "_blank", rel: "noopener" } : {})}>
+                    <img
+                      className={styles.personPhoto}
+                      src={p.photo.src}
+                      alt=""
+                      width={p.photo.width}
+                      height={p.photo.height}
+                      loading="lazy"
+                      decoding="async"
+                    />
                     {p.label}
                     <svg viewBox="0 0 16 16" aria-hidden="true">
                       <path d="M5 11l6-6M6 5h5v5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />

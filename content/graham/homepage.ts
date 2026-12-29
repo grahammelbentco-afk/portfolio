@@ -129,7 +129,12 @@ export const hero = {
     lines: ["I support", "digital", "Agencies,", "grow with me."],
     spoken: "I support digital. Agencies, grow with me.",
   },
-  lede: "I’m a developer who works as an extension of digital agencies, handling fast, polished and reliable website production.",
+  // The link goes to the agency homepage (Graham, 2026-12-29).
+  lede: {
+    before: "I’m a developer and",
+    link: { label: "founder of Webleta", href: "/" },
+    after: "who works as an extension of digital agencies, handling fast, polished and reliable website production.",
+  },
   actions: [
     { label: "Send me an email", href: "mailto:graham.orprecio12@gmail.com" },
     { label: "Message me on WhatsApp", href: "https://wa.me/639556229968" },
@@ -156,7 +161,7 @@ export const hero = {
     // icon without a link).
     // Graham's profiles, from the old webleta.com footer.
     { platform: "facebook", label: "Graham on Facebook", href: "https://web.facebook.com/graham.orprecio" },
-    { platform: "instagram", label: "Graham on Instagram", href: "https://www.instagram.com/graahaaaam/" },
+    { platform: "instagram", label: "Graham on Instagram", href: "https://www.instagram.com/grahamdevdesign/" },
     { platform: "upwork", label: "Graham on Upwork", href: "https://upwork.com/freelancers/~01a9fa727d39310eaa" },
   ] satisfies SocialLink[],
   // Graham's outline: three staggered cards, Design / Market / Conversion.
@@ -440,7 +445,7 @@ export const problems = {
 export type ServiceIcon = "code" | "web" | "app" | "search" | "mail" | "phone" | "social" | "pen" | "care";
 
 /** A platform logo (Simple Icons, CC0 SVG data; marks belong to their owners) in its brand colour. */
-export type PlatformLogo = { name: string; file: string; colour: string };
+export type PlatformLogo = { name: string; file: string; colour: string; fullColour?: boolean };
 
 /**
  * A device photo with a blank screen. `screen` is the screen's box in % of the photo,
@@ -469,15 +474,13 @@ export type ServiceTile = {
   slot: "hero" | "a" | "b" | "wide" | "c" | "d" | "e" | "f";
   /** Availability pill, as on the old webleta.com ("Available now" / "Coming soon"). */
   status?: string;
-  /** A photo shown in duotone over the tile colour. */
-  photo?: { base: string; alt: string; position?: string };
   /** Or a device photo with a coded screen on its glass. */
   stage?: DeviceStage;
   ui?: "dashboard" | "app";
   logos: PlatformLogo[];
-  /** The photo is light where the icon sits, so the icon is drawn dark. */
-  /** Or a coded scene instead of a photo: a real build in a browser with a photo print (R105). */
-  art?: "build";
+  /** The scene: "build" is the lead tile's, the rest are in components/ServiceArt.tsx. */
+  art?: "build" | "design" | "seo" | "care" | "email" | "mobile" | "social" | "content";
+  /** A light tile: the icon and the pill are drawn for dark ink. */
   lightCorner?: boolean;
 };
 
@@ -486,7 +489,7 @@ const logo = {
   next: { name: "Next.js", file: "/brands/si/nextdotjs.svg", colour: "#000000" },
   astro: { name: "Astro", file: "/brands/si/astro.svg", colour: "#BC52EE" },
   react: { name: "React", file: "/brands/si/react.svg", colour: "#087EA4" },
-  google: { name: "Google", file: "/brands/si/google.svg", colour: "#4285F4" },
+  google: { name: "Google", file: "/brands/google-g.svg", colour: "#4285F4", fullColour: true },
   gmail: { name: "Gmail", file: "/brands/si/gmail.svg", colour: "#EA4335" },
   apple: { name: "Apple", file: "/brands/si/apple.svg", colour: "#000000" },
   android: { name: "Android", file: "/brands/si/android.svg", colour: "#34A853" },
@@ -516,42 +519,43 @@ export const services = {
     {
       id: "design", slot: "wide", colour: "dusk", icon: "pen", status: "Available now",
       title: "Design implementation", text: "Designs translated into polished, responsive pages around your agency’s standards, client goals and conversion paths.",
-      photo: { base: "/images/services/svc-apps", alt: "Close-up of code in a code editor while a website is being built.", position: "50% 50%" },
+      art: "design",
       logos: [],
     },
     {
       id: "seo", slot: "a", lightCorner: true, colour: "ochre", icon: "search", status: "Available now",
       title: "SEO support", text: "On-page and technical SEO support focused on stronger search visibility, performance and helping clients get found.",
-      photo: { base: "/images/services/svc-seo", alt: "A phone open on the Google search page, with the Google logo on a screen behind it.", position: "50% 50%" },
+      art: "seo",
       logos: [logo.google],
     },
     {
-      id: "production", slot: "b", colour: "navy", icon: "care", status: "Available now",
+      id: "production", slot: "b", lightCorner: true, colour: "shell", icon: "care", status: "Available now",
       title: "Website production", text: "Ongoing updates, maintenance and support to keep client websites current, secure and running smoothly.",
+      art: "care",
       logos: [],
     },
     {
-      id: "email", slot: "d", colour: "harbour", icon: "mail", status: "Coming soon",
+      id: "email", slot: "d", colour: "navy", icon: "mail", status: "Coming soon",
       title: "Web emails", text: "Professional email addresses and inboxes set up on client domains for a more credible online presence.",
-      photo: { base: "/images/services/svc-email", alt: "Close-up of a phone screen showing the Google and Calendar app icons.", position: "50% 50%" },
+      art: "email",
       logos: [logo.gmail],
     },
     {
       id: "apps", slot: "e", colour: "coral", icon: "app", status: "Coming soon",
       title: "Web/Mobile apps", text: "Custom tools and dashboards that extend what a standard agency website can do.",
-      photo: { base: "/images/services/svc-mobile", alt: "A hand holding a phone with app icons in front of a website on a monitor.", position: "50% 50%" },
+      art: "mobile",
       logos: [],
     },
     {
       id: "social", slot: "c", colour: "kelp", icon: "social", status: "Coming soon",
       title: "Social media", text: "Consistent posting and management across your clients' social channels.",
-      photo: { base: "/images/services/svc-social", alt: "A phone with a Social folder of Facebook, Instagram, WhatsApp and YouTube apps.", position: "50% 50%" },
+      art: "social",
       logos: [logo.instagram, logo.facebook],
     },
     {
-      id: "content", slot: "f", colour: "shell", icon: "pen", status: "Coming soon",
+      id: "content", slot: "f", colour: "harbour", icon: "pen", status: "Coming soon",
       title: "Content marketing", text: "Blog posts and on-site content prepared to improve visibility, attract the right audience and support conversions.",
-      photo: { base: "/images/services/svc-content", alt: "Hands on a laptop designing content for a blog and social posts in Canva.", position: "50% 50%" },
+      art: "content",
       logos: [],
     },
   ] satisfies ServiceTile[],
@@ -699,10 +703,10 @@ export type Project = {
 
 export const work = {
   // Old webleta.com "Selected WordPress work": its order, names and categories. The category
-  // filter isn't carried over (the flythrough shows one board at a time).
+  // filter isn't carried over.
   eyebrow: "Portfolio",
   title: { solid: ["Some of"], outline: "my work" },
-  // The old intro sits in the frame's bottom row: under the title, the boards fly through it.
+  // The old intro sits in the panel under the grid, beside the button.
   cta: { lead: "A selection of web work covering development, design, e-commerce and digital services for agency and direct clients.", label: "Discuss agency work", href: booking },
   items: [
     { id: "pyper", name: "Pay the Pyper", sector: "Digital Services",
@@ -801,9 +805,9 @@ export const reviews = {
 /** ar: the logo file's width / height, so each mark sizes without distortion. */
 export type ClientLogo = { id: string; name: string; ar: number; scale?: number };
 export const clients = {
-  // The old section was only the logo strip, so the heading is off (null hides it).
-  eyebrow: "Who I’ve worked with",
-  title: null as null | { solid: string; outline: string },
+  // The homepage heading in the first person (Graham, 2026-12-29).
+  eyebrow: "Who I've worked with",
+  title: { solid: "Businesses", outline: "I've worked with." } as null | { solid: string; outline: string },
   logos: [
     { id: "groundcontrol", name: "Ground Control Systems", ar: 4.966 },
     { id: "racknroad", name: "Rack n Road", ar: 5.943 },
@@ -1240,19 +1244,23 @@ export const team = {
 
 export const socials = {
   eyebrow: "Instagram",
-  handle: "@graahaaaam",
+  handle: "@grahamdevdesign",
+  // His Instagram profile picture; the aqua ring is part of the image.
+  avatar: { src: "/images/portfolio/ig-avatar-240.webp", alt: "Graham Orprecio" },
   name: "Graham Orprecio",
   title: "See my work beyond the portfolio",
   text: "For a look behind the work — projects, ideas, agency builds and life outside development — you can find me on Instagram.",
-  action: { label: "See my work", href: "https://www.instagram.com/graahaaaam/" },
+  action: { label: "View my Instagram", href: "https://www.instagram.com/grahamdevdesign/" },
   images: [
-    { base: "/images/portfolio/social-1", alt: "Webleta digital agency web production portfolio showcase" },
-    { base: "/images/portfolio/social-2", alt: "Webleta website design and web production showcase" },
-    { base: "/images/portfolio/social-3", alt: "Webleta web development and agency support portfolio showcase" },
-    { base: "/images/portfolio/social-5", alt: "Webleta website production showcase for digital agencies" },
-    { base: "/images/portfolio/social-6", alt: "Webleta SEO and web performance support for digital agencies" },
-    { base: "/images/portfolio/social-7", alt: "Webleta senior developer portfolio for digital agencies" },
-  ],
+    // From instagram.com/grahamdevdesign, 2026-12-29. 3:4, as Instagram shows them.
+    // Graham picked these six, in this order. The first plays Nathan's testimonial (same clip as the reel).
+    { base: "/images/portfolio/ig-nathan-video", alt: "", video: { src: "/videos/nathan-coul-testimonial.mp4", label: "Nathan Coul of Melbourne Entertainment Company talks about working with Webleta", length: "2 minutes 38 seconds" } },
+    { base: "/images/portfolio/ig-webleta-back", alt: "Instagram post: Webleta is back, even better than before." },
+    { base: "/images/portfolio/ig-good-website", alt: "Instagram post: What a good website does for you." },
+    { base: "/images/portfolio/ig-traffic-tips", alt: "Instagram post: How to boost web traffic in 5 ways." },
+    { base: "/images/portfolio/ig-review-olaf", alt: "Instagram post: a client review from Olaf Guerrero, Marketing Director at Rack n Road, recommending Graham for SEO." },
+    { base: "/images/portfolio/ig-review-eureka", alt: "Instagram post: a client review from Eureka Quinto, COO of Adrenaline Solutions, recommending Graham as a reliable WordPress developer." },
+  ] as { base: string; alt: string; video?: { src: string; label: string; length: string } }[],
 };
 
 /**
@@ -1278,8 +1286,8 @@ export const sections: PlaceholderSection[] = [
 
 export const footer = {
   // Old webleta.com footer and navigation, laid out in the agency footer's columns.
-  tagline: "Webleta by Graham. Senior developer and agency web production partner.",
-  copyright: "All rights reserved. · Senior developer · Agency web production partner",
+  tagline: "Graham Orprecio, founder of Webleta. I design, build and look after websites for agencies and local businesses.",
+  copyright: "All rights reserved. · Graham Orprecio · Founder, developer and designer",
   services: ["Web development", "Design implementation", "Website production", "SEO support"],
   links: navigation,
   // Graham: "add running logos of the tech we use". [name, Simple Icons slug, brand hex].

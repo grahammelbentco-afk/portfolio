@@ -1,7 +1,7 @@
 "use client";
 
 import type { CSSProperties, ReactNode } from "react";
-import { useSlider } from "./BeforeAfter";
+import { useSlider } from "../useSlider";
 import { cx, s } from "./styles";
 
 /**
