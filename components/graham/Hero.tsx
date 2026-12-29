@@ -1,6 +1,7 @@
 import { hero } from "@/content/graham/homepage";
 import HeroMotion from "./HeroMotion";
 import StatsRail from "./StatsRail";
+import SocialIcon from "./SocialIcon";
 import Spark from "./Spark";
 import styles from "./Hero.module.css";
 
@@ -75,9 +76,22 @@ export default function Hero({ visual, id = "top" }: { visual?: React.ReactNode;
           </h1>
 
           {/* Under "DIGITAL", in the open wall left of Graham. */}
-          <p className={styles.lede} data-intro="fade">
-            {hero.lede}
-          </p>
+          <div className={styles.intro} data-intro="fade">
+            <p className={styles.lede}>{hero.lede}</p>
+            {/* Facebook and Instagram (Graham, 2026-12-29); the footer lists every profile. */}
+            <ul className={styles.social}>
+              {hero.social
+                .filter((s) => s.platform === "facebook" || s.platform === "instagram")
+                .map((s) => (
+                  <li key={s.platform}>
+                    <a className={styles.socialItem} href={s.href} target="_blank" rel="noopener">
+                      <SocialIcon platform={s.platform} />
+                      <span className="sr-only">{s.label} (opens in a new tab)</span>
+                    </a>
+                  </li>
+                ))}
+            </ul>
+          </div>
           </div>
         </div>
       </div>
