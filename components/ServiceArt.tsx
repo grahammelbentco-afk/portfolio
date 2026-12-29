@@ -46,7 +46,7 @@ function Seo() {
   );
 }
 
-function Email() {
+function Email({ portfolio }: { portfolio?: boolean }) {
   return (
     <>
       <svg className={styles.trail} viewBox="0 0 120 70">
@@ -62,7 +62,7 @@ function Email() {
           <path d="M2 46L66 4Q72 0 78 4L142 46Z" fill="#5ccdb6" />
         </svg>
         <div className={styles.letter}>
-          <b>We miss you!</b>
+          <b>{portfolio ? "New email" : "We miss you!"}</b>
           <i />
           <i />
         </div>
@@ -74,7 +74,7 @@ function Email() {
       <span className={styles.badge}>1</span>
       <div className={styles.again}>
         <Tick />
-        Booked again!
+        {portfolio ? "Inbox ready" : "Booked again!"}
       </div>
     </>
   );
@@ -204,15 +204,69 @@ function Mobile() {
   );
 }
 
-const SCENES = { seo: Seo, email: Email, apps: Apps, social: Social, content: Content, mobile: Mobile };
+/** /graham "Design implementation": one design, built for desktop and phone. */
+function Design() {
+  return (
+    <>
+      <div className={styles.page}>
+        <span className={styles.pageBar}>
+          <i />
+          <i />
+          <i />
+        </span>
+        <div className={styles.pageHero}>
+          <b>
+            Your client&rsquo;s
+            <br />
+            homepage
+          </b>
+          <span>Get a quote</span>
+        </div>
+        <div className={styles.pageCols}>
+          <i />
+          <i />
+          <i />
+        </div>
+      </div>
+      <div className={styles.pagePhone}>
+        <span />
+        <i />
+        <i />
+        <span />
+      </div>
+      <div className={styles.matches}>
+        <Tick />
+        Matches the design
+      </div>
+    </>
+  );
+}
+
+/** /graham "Website production": the week's upkeep, ticked off. */
+function Care() {
+  return (
+    <div className={styles.care}>
+      <b>This week</b>
+      {["Plugins updated", "Backup saved", "Content edited"].map((x) => (
+        <span key={x}>
+          <Tick />
+          {x}
+        </span>
+      ))}
+    </div>
+  );
+}
+
+const SCENES = { seo: Seo, email: Email, apps: Apps, social: Social, content: Content, mobile: Mobile, design: Design, care: Care };
 
 export type ServiceScene = keyof typeof SCENES;
 
-export default function ServiceArt({ scene }: { scene: ServiceScene }) {
-  const Scene = SCENES[scene];
+/** `portfolio` is the /graham page: longer copy, so small scenes keep to the top of the tile. */
+export default function ServiceArt({ scene, portfolio }: { scene: ServiceScene; portfolio?: boolean }) {
+  const Scene: (p: { portfolio?: boolean }) => React.ReactNode = SCENES[scene];
   return (
-    <div className={styles.scene} data-scene={scene} aria-hidden="true">
-      <Scene />
+    <div className={styles.scene} data-scene={scene} data-portfolio={portfolio || undefined} aria-hidden="true">
+      <Scene portfolio={portfolio} />
     </div>
   );
 }

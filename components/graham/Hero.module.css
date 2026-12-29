@@ -89,20 +89,22 @@
 }
 
 
-/* Graham's row of social icons under the buttons. */
+/* Graham's row of social icons under the lede. */
 .social {
   display: flex;
-  gap: var(--s-1);
+  gap: 10px;
+  margin-top: 18px;
+  list-style: none;
 }
 
 .socialItem {
   display: grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
-  border: 1px solid rgb(238 247 246 / 0.2);
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgb(238 247 246 / 0.35);
   border-radius: var(--r-pill);
-  color: var(--cloud);
+  color: var(--shallows);
   transition:
     color var(--dur-fast) ease,
     border-color var(--dur-fast) ease,
@@ -514,10 +516,13 @@ a.socialItem:hover {
 
   /* Under "DIGITAL", aligned to its left edge, in the open wall left of Graham. The lines
      keep enough height between rows 2 and 3 that it never meets the bottom rows. */
-  .lede {
+  .intro {
     position: absolute;
     top: calc(var(--fs) * 1.8 + var(--s-3));
     left: 7%;
+  }
+
+  .lede {
     max-width: 19rem;
     margin: 0;
     color: var(--shallows);

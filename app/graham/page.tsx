@@ -93,7 +93,7 @@ const schema = {
       jobTitle: "Senior Developer & Agency Web Production Partner",
       worksFor: { "@type": "Organization", name: site.name, url: `${site.url}/` },
       knowsAbout: ["WordPress", "Divi", "Elementor", "WooCommerce", "Advanced Custom Fields", "HTML", "CSS", "JavaScript", "Web Development", "Digital Agency Support", "Web Production", "White Label Web Development", "Web Design", "Search Engine Optimization", "Website Performance"],
-      sameAs: ["https://upwork.com/freelancers/~01a9fa727d39310eaa", "https://www.instagram.com/graahaaaam/"],
+      sameAs: ["https://upwork.com/freelancers/~01a9fa727d39310eaa", "https://www.instagram.com/grahamdevdesign/"],
     },
   ],
 };
