@@ -1057,13 +1057,6 @@
     height: 44px;
     font-size: 32px;
   }
-  .page .probs {
-    grid-template-columns: repeat(4,minmax(0,1fr));
-    gap: 20px;
-  }
-  .page .probs li {
-    padding-bottom: 26px;
-  }
   .page .probs h3 {
     font-size: 23px;
   }
@@ -1193,12 +1186,6 @@
 .page ul.probs ul.probs p {
   margin-bottom: 8px;
 }
-
-@media (min-width:900px) and (max-width:1099px) {
-  .page ul.probs {
-    grid-template-columns: 1fr 1fr;
-  }
-}
 .page .rv {
   position: relative;
   height: 250px;
@@ -1216,7 +1203,7 @@
   overflow: hidden;
   box-shadow: 0 6px 18px rgba(7,34,59,.18);
 }
-.page ul.probs .rv p,.page .rv h5 {
+.page :is(ul,div).probs .rv p,.page .rv h5 {
   margin: 0;
   font: inherit;
   color: inherit;
@@ -1328,7 +1315,7 @@
   line-height: 1.25;
   color: #111;
 }
-.page ul.probs .rv .mob p {
+.page :is(ul,div).probs .rv .mob p {
   padding: 0 9px 6px;
   font-size: 7.5px;
   color: #666;
@@ -1401,7 +1388,7 @@
   background: linear-gradient(rgba(44,62,80,.72),rgba(44,62,80,.72)),radial-gradient(circle at 20% 80%,#e67e22 0 12%,transparent 40%),radial-gradient(circle at 75% 25%,#ecf0f1,transparent 45%),linear-gradient(120deg,#5d7b93,#b5c4cf);
   color: #fff;
 }
-.page ul.probs .rv.r1 h6 {
+.page :is(ul,div).probs .rv.r1 h6 {
   margin: 0;
   font: 300 5cqw/1.3 Arial,sans-serif;
   letter-spacing: .6cqw;
@@ -1846,7 +1833,7 @@
 .page .a4:before {
   height: 36%;
 }
-.page ul.probs .rv {
+.page :is(ul,div).probs .rv {
   margin-top: auto;
   flex: none;
 }
@@ -1892,7 +1879,7 @@
 .page .rv.r4 .mob h5 {
   padding-top: 4px;
 }
-.page ul.probs .rv.r4 .mob p {
+.page :is(ul,div).probs .rv.r4 .mob p {
   line-height: 1.3;
   padding-bottom: 3px;
 }
@@ -1987,7 +1974,7 @@
   max-width: none;
   object-fit: cover;
 }
-.page ul.probs .rv.r1 .web .bn p {
+.page :is(ul,div).probs .rv.r1 .web .bn p {
   position: absolute;
   left: 0;
   bottom: 8px;
@@ -2036,7 +2023,7 @@
   gap: 8px;
   padding: 5px 8px 3px;
 }
-.page .r1 h6,.page ul.probs .rv.r1 .web h6 {
+.page .r1 h6,.page :is(ul,div).probs .rv.r1 .web h6 {
   margin: 0 0 2px;
   padding-bottom: 1px;
   border-bottom: 1px solid #ddd;
@@ -2045,7 +2032,7 @@
   color: #1f4e79;
   text-align: left;
 }
-.page ul.probs .rv.r1 .web p {
+.page :is(ul,div).probs .rv.r1 .web p {
   margin: 0 0 2px;
   font-size: 5px;
   line-height: 1.45;
@@ -2087,24 +2074,11 @@
 }
 .page ul.probs li {
   display: grid;
-  grid-row: span 5;
-  grid-template-rows: subgrid;
   row-gap: 12px;
   padding: 20px;
   background: #fff;
   align-content: start;
   justify-items: stretch;
-}
-.page ul.probs li>.arr {
-  margin: 4px 0;
-}
-.page ul.probs li>.rv {
-  margin-top: 0;
-  align-self: end;
-  min-width: 0;
-}
-.page ul.probs li>p {
-  align-self: start;
 }
 .page .arr {
   justify-self: stretch;
@@ -2145,8 +2119,14 @@
   border-radius: 8px;
   overflow: hidden;
 }
-.page .rv.fix .mob .pic.sm {
-  height: 40px;
+/* The same page as Before down to here; the prompt and call button replace the small print, level with its number. */
+.page .rv.r4.fix .mob h5 {
+  padding-top: 4px;
+}
+.page .rv.r4.fix .mob .ln2 {
+  padding-top: 11px;
+  color: #111;
+  font-weight: 700;
 }
 .page .rv.fix .mob .pic img {
   width: 100%;
@@ -2174,13 +2154,17 @@
   text-align: center;
 }
 .page .rv.fix .mob .cta.big {
-  padding: 7px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 7px 13px 7px 0; /* the space on the right keeps the number clear of the tap dot */
   font-size: 9.5px;
 }
-.page .rv.fix .mob .cta.alt {
-  background: #fff;
-  color: #0b6bcb;
-  box-shadow: inset 0 0 0 1px #0b6bcb;
+.page .rv.fix .mob .cta.big svg {
+  flex: none;
+  width: 10px;
+  height: 10px;
 }
 .page .fix .a2 i {
   top: 100px;
@@ -2314,7 +2298,7 @@
 .page .r1.fix .a1 s {
   left: 187px;
 }
-.page ul.probs>li>h3,.page ul.probs>li>p {
+.page .pcd>h3,.page .pcd>p {
   align-self: stretch;
   width: auto;
   max-width: none;
@@ -2360,15 +2344,14 @@
 }
 .page .who .one {
   display: flex;
-  gap: 14px;
-  align-items: start;
-  margin-top: 24px;
+  flex-wrap: wrap;
+  gap: 18px clamp(12px, 3vw, 18px);
+  align-items: center;
+  margin-top: 36px;
 }
 @media (min-width: 900px) {
   .page .who .one {
-    margin-top: 32px;
-    padding-top: 26px;
-    border-top: 1px solid rgba(7,34,59,.2);
+    margin-top: 40px;
   }
 }
 .page .who .one dl {
@@ -2378,12 +2361,46 @@
   padding: 0;
   border: 0;
 }
-.page .who .one img {
+.page .who .one .ask {
+  text-wrap: balance;
+  width: 100%;
+  margin-bottom: 10px; /* with the row's 18px gap: 28px above the photo */
+  color: #07223B;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.page .who .one .portrait {
   flex: none;
-  width: 56px;
-  height: 56px;
+  position: relative;
+  width: clamp(72px, 22vw, 88px);
+  aspect-ratio: 1;
   border-radius: 50%;
-  object-fit: cover;
+  overflow: hidden;
+  background: radial-gradient(circle, #e1f4ef, #a4d0ce);
+}
+/* Square cut-out with a clear background, so the circle's own gradient shows behind Graham. */
+.page .portrait img {
+  width: 100%;
+  height: 100%;
+}
+.page .one .btn.call {
+  gap: 10px;
+}
+.page .one .call svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+@media (min-width: 1080px) {
+  .page .one .btn.call {
+    margin-left: 22px; /* with the row's 18px gap: 40px from Graham's details */
+  }
+}
+@media (max-width: 1079px) {
+  .page .one .btn.call {
+    width: 100%;
+  }
 }
 .page .final .eyebrow {
   justify-content: center;
@@ -2769,7 +2786,6 @@
   max-width: 360px;
   aspect-ratio: 9/16;
   object-fit: cover;
-  border-radius: 16px;
   background: #051A2D;
 }
 .page .f3 .ba {
@@ -2810,14 +2826,6 @@
   grid-template-columns: 1fr;
   gap: 12px;
   margin: 0;
-}
-.page .one dd a {
-  display: inline-block;
-  min-height: 24px;
-  color: #07223B;
-  font-weight: 700;
-  text-decoration: underline;
-  text-underline-offset: 3px;
 }
 
 @media (min-width:1100px) {
@@ -2870,6 +2878,7 @@
   width: 100%;
   max-width: 360px;
   border-radius: 16px;
+  border: 1px solid rgba(7,34,59,.3); /* same as .ba beside it */
   overflow: hidden;
 }
 .page .pbtn {
@@ -3031,6 +3040,10 @@
 .page .chead .body {
   margin: 0;
 }
+.page .chead .body strong {
+  color: #07223B;
+  font-weight: 600;
+}
 .page .crow {
   display: grid;
   gap: 24px;
@@ -3046,6 +3059,10 @@
   display: block;
   margin-top: 52px;
   aspect-ratio: 16/10;
+}
+/* 1% taller, so the pale strip along the bottom of the "after" screenshot is cropped. */
+.page .crow .ba>img {
+  height: calc((100% - 52px) * 1.01);
 }
 .page .csay {
   display: grid;
@@ -3231,9 +3248,11 @@
   display: none;
 }
 @media (max-width: 899px) {
-  .page ul.probs li {
-    grid-row: auto;
-    grid-template-rows: none;
+  .page .pcd {
+    display: contents;
+  }
+  .page .pwrap .arr {
+    display: none;
   }
   .page .cmp {
     display: grid;
@@ -3245,48 +3264,45 @@
     user-select: none;
     -webkit-touch-callout: none;
   }
-  .page .cmp > .rv {
-    grid-area: 1 / 1;
+  .page .cmp .rv {
+    grid-area: 2 / 1;
   }
-  .page .cmp > .rv:not(.fix) {
+  .page .cmp .rv:not(.fix) {
     z-index: 1;
     clip-path: inset(0 calc(100% - var(--p,50%)) 0 0);
   }
-  .page .cmp > span[aria-hidden]:not(.tg) {
-    display: none; /* the down arrow between the two pictures */
-  }
-  .page .cmp > p {
-    grid-row: 2;
+  .page .pcd > p {
+    grid-row: 3;
   }
   .page .cmp img {
     -webkit-user-drag: none;
     pointer-events: none;
   }
   /* The notes move to the bottom corners, without their leader lines. */
-  .page ul.probs .cmp .rv .an i,.page ul.probs .cmp .rv .an s {
+  .page :is(ul,div).probs .cmp .rv .an i,.page :is(ul,div).probs .cmp .rv .an s {
     display: none;
   }
-  .page ul.probs .cmp .rv .an b {
+  .page :is(ul,div).probs .cmp .rv .an b {
     top: auto;
     right: auto;
     bottom: 10px;
     left: 10px;
     transform: none;
   }
-  .page ul.probs .cmp .rv.fix .an b {
+  .page :is(ul,div).probs .cmp .rv.fix .an b {
     right: 10px;
     left: auto;
   }
   .page .cmp > .tg {
     display: block;
-    grid-area: 1 / 1;
+    grid-area: 2 / 1;
     top: 10px;
     z-index: 2;
     pointer-events: none;
   }
   .page .cmp > .cmpl {
     display: block;
-    grid-area: 1 / 1 / 2 / 2; /* end lines too, or it runs down over the text */
+    grid-area: 2 / 1 / 3 / 2; /* end lines too, or it runs down over the text */
     position: absolute;
     z-index: 2;
     top: 0;
@@ -3318,7 +3334,7 @@
   }
   .page .cmp > input {
     display: block;
-    grid-area: 1 / 1;
+    grid-area: 2 / 1;
     width: 100%;
     height: 100%;
     min-height: 0;
@@ -3330,6 +3346,51 @@
   .page .cmp:has(input:focus-visible) > .cmpl svg {
     outline: 3px solid #07223B;
     outline-offset: 2px;
+  }
+}
+.page .mid h3 {
+  max-width: 24em;
+  font-size: clamp(26px,2.8vw,38px);
+  line-height: 1.15;
+  text-wrap: balance;
+}
+/* Desktop: a row of problems, the "sound familiar" heading, then a row of fixes in the same column order. */
+@media (min-width: 900px) {
+  .page .pwrap {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 20px;
+  }
+  .page ul.probs,.page ul.probs li {
+    display: contents;
+  }
+  .page .pcd {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 20px;
+    border-radius: 12px;
+    background: #fff;
+  }
+  .page .pwrap .ctr {
+    grid-column: 1/-1;
+    margin-bottom: 12px; /* plus the 20px grid gap */
+  }
+  .page .pwrap .mid {
+    order: 1;
+    margin-top: 52px;
+  }
+  .page .pwrap .ctr .arr {
+    align-self: stretch;
+    margin-top: 18px;
+  }
+  .page .fxd {
+    order: 2;
+  }
+}
+@media (min-width: 1100px) {
+  .page .pwrap {
+    grid-template-columns: repeat(4,minmax(0,1fr));
   }
 }
 
@@ -3575,88 +3636,6 @@
   100% { box-shadow: 0 0 0 26px rgba(255,129,51,0); }
 }
 
-/* Problem cards, the "after" pictures (desktop): each one acts out its own fix on a 9s loop.
-   The hero image drifts, the page loads in, the listing climbs to first, the call button is tapped.
-   Each starts a beat after the last; hovering a card holds it still. */
-@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
-  .page .probs .r1.fix .plp { overflow: hidden; }
-  .page .probs .r1.fix .plp img { animation: probdrift 9s ease-in-out infinite; }
-  .page .probs .r2.fix .mob .pic img { animation: probload 9s cubic-bezier(.22,1,.36,1) infinite; }
-  .page .probs .r2.fix .mob h5,.page .probs .r2.fix .mob .ln2,.page .probs .r2.fix .mob .cta {
-    animation: probrise 9s cubic-bezier(.22,1,.36,1) infinite;
-  }
-  .page .probs .r2.fix .mob .ln2 { animation-delay: .1s; }
-  .page .probs .r2.fix .mob .cta { animation-delay: .2s; }
-  .page .probs .r3.fix .rs { animation: probdown 9s cubic-bezier(.65,0,.35,1) infinite; }
-  .page .probs .r3.fix .rs.me { position: relative; z-index: 1; background: #fff; animation-name: probclimb; }
-  .page .probs .r4.fix .mob .cta.big { animation: probtap 9s ease-out infinite; }
-  .page .probs .rv.fix .an i::after {
-    content: "";
-    position: absolute;
-    inset: -2px;
-    border-radius: 50%;
-    border: 1.5px solid #19E3D2;
-    opacity: 0;
-    animation: probring 9s ease-out infinite;
-  }
-  .page .probs li:hover .rv.fix *,.page .probs li:hover .rv.fix *::after {
-    animation-play-state: paused;
-  }
-}
-@keyframes probdrift {
-  50% { transform: scale(1.035); }
-}
-@keyframes probload {
-  0%, 6% { opacity: 0; filter: blur(8px); transform: scale(1.08); }
-  24%, 92% { opacity: 1; filter: none; transform: none; }
-  100% { opacity: 0; filter: blur(8px); transform: scale(1.08); }
-}
-@keyframes probrise {
-  0%, 10% { opacity: 0; transform: translateY(8px); }
-  24%, 92% { opacity: 1; transform: none; }
-  100% { opacity: 0; transform: translateY(8px); }
-}
-/* Rows are 24px apart: "your business" starts third and ends first. */
-@keyframes probclimb {
-  0%, 14% { transform: translateY(48px); }
-  34%, 90% { transform: none; }
-  100% { transform: translateY(48px); }
-}
-@keyframes probdown {
-  0%, 14% { transform: translateY(-24px); }
-  34%, 90% { transform: none; }
-  100% { transform: translateY(-24px); }
-}
-@keyframes probtap {
-  0%, 40% { transform: none; box-shadow: 0 0 0 0 rgba(21,101,192,0); }
-  43% { transform: scale(.95); box-shadow: 0 0 0 0 rgba(21,101,192,.55); }
-  52% { transform: none; }
-  60%, 100% { box-shadow: 0 0 0 10px rgba(21,101,192,0); }
-}
-@keyframes probring {
-  0%, 34% { transform: scale(.8); opacity: 0; }
-  36% { opacity: .9; }
-  55%, 100% { transform: scale(3.2); opacity: 0; }
-}
-
-/* The light sweep, kept on the new design's screen only. */
-@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
-  .page .probs .r1.fix .plp { position: relative; }
-  .page .probs .r1.fix .plp::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(108deg, transparent 38%, rgba(255,255,255,.35) 50%, transparent 62%);
-    transform: translateX(-100%);
-    animation: probsheen 4.5s cubic-bezier(.4,0,.2,1) infinite;
-    pointer-events: none;
-  }
-}
-@keyframes probsheen {
-  0% { transform: translateX(-100%); }
-  36%, 100% { transform: translateX(100%); }
-}
-
 /* Popup open: the page behind is locked; the popup scrolls on its own if it is taller than the screen. */
 .page .pop {
   overscroll-behavior: contain;
@@ -3680,8 +3659,7 @@
   text-underline-offset: 5px;
 }
 
-/* How it works: one step is "on" at a time, 1, 2, 3 and round again. Its circle grows and swaps
-   the number for a picture. */
+/* How it works: the active step grows and swaps its number for a picture. */
 .page .steps .n {
   position: relative;
   z-index: 1;
@@ -3703,35 +3681,28 @@
   object-position: 0 100%; /* the page sketches */
 }
 @media (prefers-reduced-motion: no-preference) {
-  .page .steps .n { --grow: 1.35; animation: stepnum 9s cubic-bezier(.22,1,.36,1) infinite backwards; }
-  .page .steps .n b { animation: stepout 9s ease infinite backwards; }
-  .page .steps .n img { animation: stepin 9s ease infinite backwards; }
-  .page .steps li:nth-child(2) :is(.n, .n b, .n img) { animation-delay: 3s; }
-  .page .steps li:nth-child(3) :is(.n, .n b, .n img) { animation-delay: 6s; }
-  .page .steps:hover :is(.n, .n b, .n img) { animation-play-state: paused; }
+  .page .steps .n {
+    --grow: 1.35;
+    transition: transform .4s cubic-bezier(.22,1,.36,1), box-shadow .4s ease;
+  }
+  .page .steps .n :is(b, img) { transition: opacity .25s ease; }
+  .page .steps [data-active] .n {
+    transform: scale(var(--grow));
+    box-shadow: 0 0 0 3px #8FE9DA, 0 14px 26px 2px rgba(7,34,59,.25);
+  }
+  .page .steps [data-active] .n b { opacity: 0; }
+  .page .steps [data-active] .n img { opacity: 1; }
 }
 @media (min-width: 900px) {
   .page .steps .n { --grow: 1.7; }
 }
-@keyframes stepnum {
-  0%, 40%, 100% { transform: none; box-shadow: 0 0 0 12px #EEF7F6, 0 0 0 12px rgba(143,233,218,0); }
-  7%, 32% { transform: scale(var(--grow)); box-shadow: 0 0 0 3px #8FE9DA, 0 14px 26px 2px rgba(7,34,59,.25); }
-}
-@keyframes stepin {
-  0%, 38%, 100% { opacity: 0; transform: scale(1.15); }
-  9%, 31% { opacity: 1; transform: none; }
-}
-@keyframes stepout {
-  0%, 38%, 100% { opacity: 1; }
-  6%, 33% { opacity: 0; }
-}
 
 /* The same hover for the other text links: form, popup, contact card and footer. */
-.page :is(.fine, .done, .one dd) a,.page footer :is(p, .cols) a:not([aria-label]) {
+.page :is(.fine, .done) a,.page footer :is(p, .cols) a:not([aria-label]) {
   text-underline-offset: 3px;
   transition: color .2s ease, text-underline-offset .2s ease;
 }
-.page :is(.fine, .done, .one dd) a:hover {
+.page :is(.fine, .done) a:hover {
   color: #B4460B;
   text-decoration-line: underline;
   text-decoration-thickness: 2px;
@@ -3881,5 +3852,532 @@
     bottom: -28px; /* reaches across the gap to the next circle */
     width: 2px;
     background: #07223B;
+  }
+}
+
+/* ---------- Problems: a list beside one large picture (Jasper, 2026-12-29) ---------- */
+/* One pair of colours for the icons, the dots and the Before / After pill. */
+.page .pzl {
+  --fault: #DC4F33;
+  --fault-tint: #F3B9AB;
+  --fixed: #19E3D2;
+  --fixed-tint: #A8F5E2;
+  display: grid;
+  gap: 20px;
+}
+/* The closing line under the row, leading into the button. */
+.page .pzend {
+  max-width: 50rem;
+  margin: 36px auto 0;
+  text-align: center;
+  text-wrap: balance;
+}
+.page .pzend + .go {
+  margin-top: 24px;
+}
+@media (min-width: 900px) {
+  .page .ctr:has(+ .pzl) {
+    margin-bottom: 40px;
+  }
+  .page .pzend {
+    margin-top: 44px;
+  }
+  .page .pzend + .go {
+    margin-top: 28px;
+  }
+}
+.page .stage.probs {
+  position: relative;
+  background: #DCEBE9; /* the pictures' own ground, so they fade on it */
+  display: block;
+  order: -1; /* phone and tablet: the picture first, the list under it */
+  overflow: hidden;
+  border-radius: 16px;
+}
+.page .pzl li {
+  display: grid;
+  grid-template-columns: auto minmax(0,1fr);
+  column-gap: 12px;
+  position: relative;
+  padding: 16px 20px;
+  border-radius: 12px;
+}
+.page .pzl li + li::before {
+  content: "";
+  position: absolute;
+  inset: 0 20px auto;
+  height: 1px;
+  background: rgba(7,34,59,.14);
+}
+.page .pzl li[data-on] {
+  background: #fff;
+}
+.page .pzl li[data-on]::before,.page .pzl li[data-on] + li::before {
+  opacity: 0;
+}
+.page .pzl li button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+/* The whole row picks it. */
+.page .pzl li button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+}
+.page .pzl li button:focus-visible {
+  outline: 0;
+}
+.page .pzl li button:focus-visible::after {
+  outline: 3px solid #07223B;
+  outline-offset: -3px;
+}
+/* Icons: small filled objects on a tile lit from above, in the brand's Coral Clay. The open
+   problem's tile turns solid coral and its icon white. */
+.page .pzl li svg {
+  --front: var(--fault);
+  --back: var(--fault-tint);
+  --paper: #fff;
+  --mark: #07223B;
+  --tile: #FDF3F0;
+  grid-row: span 2;
+  align-self: center;
+  box-sizing: border-box;
+  width: 46px;
+  height: 46px;
+  padding: 8px;
+  overflow: visible;
+  border-radius: 12px; /* same as the row it sits in */
+  background: linear-gradient(rgba(255,255,255,.75),rgba(255,255,255,0) 70%) var(--tile);
+  box-shadow: inset 0 1px 0 #fff,inset 0 0 0 1px rgba(220,79,51,.14),0 1px 2px rgba(92,18,6,.08),0 8px 16px -8px rgba(92,18,6,.28);
+}
+.page .pzl li[data-on] svg {
+  --front: #fff;
+  --back: #F4A896;
+  --paper: var(--fault);
+  --mark: #07223B;
+  --tile: var(--fault);
+  background-image: linear-gradient(rgba(255,255,255,.2),rgba(255,255,255,0) 60%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.45),0 1px 2px rgba(92,18,6,.2),0 10px 18px -8px rgba(168,18,27,.55);
+}
+.page .gFront { fill: var(--front); }
+.page .gBack { fill: var(--back); }
+.page .gPaper { fill: var(--paper); }
+.page .gMark { fill: var(--mark); }
+.page .gLens { fill: #fff; }
+.page .pzl li[data-on] .gLens { fill: #F9D0C5; } /* keeps the question mark clear on coral */
+.page .gFrontLine,.page .gBackLine,.page .gPaperLine,.page .gMarkLine {
+  fill: none;
+  stroke: var(--front);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.page .gBackLine { stroke: var(--back); stroke-width: 2.6; }
+.page .gPaperLine { stroke: var(--paper); stroke-width: 2.6; }
+.page .gMarkLine { stroke: var(--mark); stroke-width: 2.4; }
+.page .gCutLine { stroke-width: 5; }
+/* A gap in the tile's colour where one shape sits over another. */
+.page .gCut {
+  stroke: var(--tile);
+  stroke-width: 3;
+  paint-order: stroke;
+}
+.page .pzl li p {
+  margin-top: 6px;
+  color: #4A6273;
+}
+.page .flip {
+  display: grid;
+  position: relative;
+  overflow: hidden;
+  --z: 1.15;
+  zoom: var(--z); /* the pictures are drawn 250px tall */
+  padding-top: calc(44px / var(--z)); /* room for Before / After */
+}
+.page .flip .rv {
+  grid-area: 1 / 1;
+  border-radius: 0;
+  isolation: isolate; /* nothing in the fix shows through the problem on top */
+}
+.page .stage.probs .r1 .lap {
+  --s: min(.72,tan(atan2(calc(100cqw - 16px),370px)));
+}
+/* Which state the picture is in. Undoes the picture's zoom so it stays label sized. */
+.page .state {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 3;
+  zoom: calc(1 / var(--z));
+  padding: 6px 13px;
+  border-radius: 8px;
+  background: #fff;
+  color: #07223B;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.page .state::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--fault);
+}
+.page .state.now {
+  background: #07223B;
+  color: #fff;
+}
+.page .state.now::before {
+  background: var(--fixed);
+}
+/* One note per picture: a dot on the exact spot, a line, the label. --x is measured from the
+   middle of the picture, --y from its top, so a note stays on its spot at every width. */
+.page .stage .a1 { --x: calc(30px + var(--lap)); --y: 92px; }
+.page .stage .fix .a1 { --x: calc(5px + var(--lap)); --y: 104px; }
+.page .stage .r1 .lap {
+  translate: var(--lap) 0;
+}
+/* The phones stand left of centre, so their label and line fit beside them. */
+.page .stage {
+  --shift: 54px;
+  --lap: 0px;
+}
+.page .stage :is(.r2,.r4) .ui {
+  translate: calc(-1 * var(--shift)) 0;
+}
+.page .stage .a2 { --x: calc(18px - var(--shift)); --y: 116px; }
+.page .stage .a3 { --x: 88px; --y: 142px; }
+.page .stage .fix .a3 { --y: 93px; }
+.page .stage .a4 { --x: calc(0px - var(--shift)); --y: 217px; }
+.page .stage .fix .a4 { --x: calc(52px - var(--shift)); --y: 217px; }
+.page .stage.probs .rv .an::before {
+  display: none;
+}
+/* The problem's dot is the headline icon's own red and tint; every fix is aqua. */
+.page .stage .rv {
+  --dot: var(--fault);
+  --halo: var(--fault-tint);
+}
+.page .stage .rv.fix {
+  --dot: var(--fixed);
+  --halo: var(--fixed-tint);
+}
+.page .stage.probs .rv .an i {
+  left: calc(50% + var(--x));
+  top: var(--y);
+  width: 13px;
+  height: 13px;
+  margin: -6.5px;
+  background: var(--dot);
+  box-shadow: 0 0 0 2.5px #fff,0 0 0 5.5px var(--halo),0 2px 6px 3px rgba(7,34,59,.22);
+}
+.page .stage .an i::after {
+  content: "";
+  position: absolute;
+  inset: -2.5px;
+  border: 2px solid var(--dot);
+  border-radius: 50%;
+  opacity: 0;
+}
+/* Laptop and tablet: the line drops to a label under the screen. */
+.page .stage.probs .rv .an s {
+  left: calc(50% + var(--x) - .75px);
+  right: auto;
+  top: calc(var(--y) + 12px);
+  width: 1.5px;
+  height: calc(200px - var(--y));
+}
+.page .stage.probs .rv .an b {
+  left: calc(50% + var(--x));
+  right: auto;
+  top: 210px;
+  bottom: auto;
+  font-size: 10px;
+  transform: translateX(-50%);
+}
+/* Phones: the line runs out to a label at the side. */
+.page .stage.probs .rv :is(.a2,.a4) s {
+  left: calc(50% + var(--x) + 12px);
+  right: 40px;
+  top: calc(var(--y) - .75px);
+  width: auto;
+  height: 1.5px;
+}
+.page .stage.probs .rv :is(.a2,.a4) b {
+  left: auto;
+  right: 12px;
+  top: var(--y);
+  transform: translateY(-50%);
+}
+.page .stage .cliptoggle {
+  top: 7px;
+  right: 10px;
+  bottom: auto; /* in the strip above the device, across from Before / After */
+}
+/* The line starts at the dot's outer ring (12px) and ends under the label: it never crosses either. */
+.page .stage .an > s {
+  z-index: 1;
+}
+.page .stage .an > :is(i,b) {
+  z-index: 2;
+}
+/* The fixed search result: navy and the page's soft mint, no orange (orange means a problem). */
+.page .stage .r3.fix .rs.me {
+  border-color: #07223B;
+  outline-color: #07223B;
+}
+.page .stage .r3.fix .pn span {
+  background: #A8F5E2;
+}
+@media (min-width: 640px) {
+  .page .flip {
+    --z: 1.5;
+  }
+  .page .stage {
+    --shift: 24px;
+  }
+}
+@media (min-width: 900px) {
+  .page .pzl {
+    grid-template-columns: minmax(0,9fr) minmax(0,11fr);
+    gap: 32px;
+  }
+  .page .stage.probs {
+    order: 0;
+  }
+  .page .flip {
+    --z: 1.72;
+  }
+  .page .stage {
+    --shift: 40px;
+  }
+  .page .stage.probs .rv .an b {
+    font-size: 8.5px;
+  }
+  .page .pzl ul {
+    display: grid;
+    align-content: stretch; /* rows share spare height, so one wrapped line does not grow the panel */
+  }
+  .page .pzl li {
+    align-content: center;
+    padding-right: 12px;
+  }
+  .page .pzl li svg {
+    width: 54px;
+    height: 54px;
+    padding: 9px;
+    margin-right: -2px;
+  }
+  .page .pzl h3 {
+    font-size: clamp(24px,2vw,28px);
+  }
+}
+@media (min-width: 1240px) {
+  .page .flip {
+    padding-top: 0; /* the panel is wide enough beside the device */
+  }
+  .page .stage {
+    --shift: 24px;
+    --lap: 12px; /* clear of the Before / After pill */
+  }
+  .page .stage .cliptoggle {
+    top: auto;
+    right: auto;
+    bottom: 12px;
+    left: 12px;
+  }
+}
+@media (hover: hover) {
+  .page .stage:hover .cliptoggle {
+    opacity: 1;
+  }
+  .page .pzl li:not([data-on]):hover {
+    background: rgba(255,255,255,.55);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .page .pzl li {
+    transition: background-color .2s ease;
+  }
+  .page .pzl li svg {
+    transition: background-color .3s ease, box-shadow .3s ease, translate .3s cubic-bezier(.22,1,.36,1);
+  }
+  .page .pzl li svg :is(path,rect,circle) {
+    transition: fill .3s ease, stroke .3s ease;
+  }
+  .page .pzl li[data-on] svg {
+    translate: 0 -1px;
+  }
+  /* 6s a problem: 2.5s as it is, about 1s to change, then the fix. Problems.tsx moves on when
+     probfix ends. The device stays put and each change plays out the way it would for real:
+     the design settles in, the page loads, the listing climbs, the number becomes a button.
+     Every animation shares the same 6s, so the percentages below line up. */
+  .page .flip .rv.fix {
+    opacity: 0;
+  }
+  .page [data-play] .flip * {
+    animation-duration: 6s;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+  }
+  .page [data-play] .flip .rv:not(.fix) { animation-name: probfix; }
+  .page [data-play] .flip .r3:not(.fix) { animation-name: probfixfade; }
+  .page [data-play] .flip .rv.fix { animation-name: probshow; }
+  .page [data-play] .flip .rv:not(.fix) .an > * { animation-name: noteout; }
+  .page [data-play] .flip .fix .an > * { animation-name: notein; }
+  /* The line goes first and comes last, or it would show through the fading label. */
+  .page [data-play] .flip .rv:not(.fix) .an > s { animation-name: lineout; }
+  .page [data-play] .flip .fix .an > s { animation-name: linein; }
+  .page [data-play] .flip .fix .an > b { animation-name: notein, noteland; }
+  .page .state.now { opacity: 0; }
+  .page [data-play] .flip .state { animation-name: stateout; }
+  .page [data-play] .flip .state.now { animation-name: statein; }
+  /* Looks outdated: the old layout clears, the new design settles in. */
+  .page [data-play] .flip .r1:not(.fix) .web > :not(.br) { animation-name: pzout; }
+  .page [data-play] .flip .r1.fix .plp { overflow: hidden; }
+  .page [data-play] .flip .r1.fix .plp img { animation-name: pzsettle; }
+  /* Slow on phones: the bar finishes, then the photo and text load in. */
+  .page [data-play] .flip .r2 .im i { animation: pzspin .9s linear infinite; }
+  .page [data-play] .flip .r2 .mob > .pg { transform-origin: 0 50%; animation-name: pzbar; }
+  .page [data-play] .flip .r2:not(.fix) .mob > :is(.im,h5,p) { animation-name: pzout; }
+  .page .stage .r2.fix .pic { background: #eceff2; }
+  .page [data-play] .flip .r2.fix .pic img { animation-name: pzphoto; }
+  .page [data-play] .flip .r2.fix .mob > h5 { animation-name: pzin1; }
+  .page [data-play] .flip .r2.fix .mob > .ln2 { animation-name: pzin2; }
+  .page [data-play] .flip .r2.fix .mob > .cta { animation-name: pzin3; }
+  /* Hard to find: rows are 24px apart; "your business" starts third and ends first. */
+  .page [data-play] .flip .r3:not(.fix) .pn { animation-name: noteout; }
+  .page [data-play] .flip .r3.fix .rs { animation-name: pzdown; }
+  .page [data-play] .flip .r3.fix .rs.me { position: relative; z-index: 1; background: #fff; animation-name: pzclimb; }
+  /* Visitors don't call: the small number lifts off and becomes the button, which is then tapped. */
+  .page [data-play] .flip .r4:not(.fix) .mob > p + p { animation-name: noteout; }
+  .page [data-play] .flip .r4:not(.fix) .mob > small { transform-origin: 0 50%; animation-name: pzlift; }
+  .page [data-play] .flip .r4.fix .mob > .cta.big { animation-name: pzbutton; }
+  .page [data-play] .flip .r4.fix .mob > .ln2 { animation-name: pzin2; }
+  .page [data-play] .flip .an i::after {
+    animation: dotpulse 2s cubic-bezier(.22,1,.36,1) infinite;
+  }
+  .page [data-stopped] .flip *,.page [data-stopped] .flip *::after {
+    animation-play-state: paused !important;
+  }
+}
+/* The two layers: the problem lies on top and steps aside at 48%. */
+@keyframes probfix {
+  0% { opacity: 0; }
+  5%, 47.9% { opacity: 1; }
+  48%, 100% { opacity: 0; }
+}
+@keyframes probfixfade {
+  0% { opacity: 0; }
+  5%, 43% { opacity: 1; }
+  47%, 100% { opacity: 0; }
+}
+@keyframes probshow {
+  0%, 40% { opacity: 0; }
+  40.1%, 97% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes stateout {
+  0%, 45% { opacity: 1; }
+  48%, 100% { opacity: 0; }
+}
+@keyframes statein {
+  0%, 48% { opacity: 0; }
+  51%, 100% { opacity: 1; }
+}
+@keyframes noteout {
+  0%, 39% { opacity: 1; }
+  42%, 100% { opacity: 0; }
+}
+@keyframes notein {
+  0%, 58% { opacity: 0; }
+  61%, 100% { opacity: 1; }
+}
+@keyframes dotpulse {
+  0% { opacity: .9; transform: scale(1); }
+  70%, 100% { opacity: 0; transform: scale(2.1); }
+}
+@keyframes lineout {
+  0%, 37% { opacity: 1; }
+  39%, 100% { opacity: 0; }
+}
+@keyframes linein {
+  0%, 61% { opacity: 0; }
+  63%, 100% { opacity: 1; }
+}
+@keyframes noteland {
+  0%, 58% { scale: .8; animation-timing-function: cubic-bezier(.22,1,.36,1); }
+  64%, 100% { scale: 1; }
+}
+@keyframes pzout {
+  0%, 42% { opacity: 1; }
+  47%, 100% { opacity: 0; }
+}
+@keyframes pzsettle {
+  0%, 48% { opacity: 0; filter: blur(6px); transform: scale(1.06); animation-timing-function: cubic-bezier(.22,1,.36,1); }
+  62%, 100% { opacity: 1; filter: none; transform: none; }
+}
+@keyframes pzspin {
+  to { transform: rotate(1turn); }
+}
+@keyframes pzbar {
+  0% { transform: scaleX(.3); animation-timing-function: ease-out; }
+  14%, 40% { transform: none; animation-timing-function: ease-in; }
+  47%, 100% { transform: scaleX(3.58); } /* 28% to the full width */
+}
+@keyframes pzphoto {
+  0%, 48% { clip-path: inset(0 0 100%); filter: blur(4px); animation-timing-function: ease-out; }
+  52%, 53% { clip-path: inset(0 0 58%); filter: blur(4px); animation-timing-function: ease-out; }
+  58% { clip-path: inset(0); filter: blur(3px); }
+  61%, 100% { clip-path: inset(0); filter: none; }
+}
+@keyframes pzin1 {
+  0%, 50% { opacity: 0; }
+  54%, 100% { opacity: 1; }
+}
+@keyframes pzin2 {
+  0%, 52% { opacity: 0; }
+  56%, 100% { opacity: 1; }
+}
+@keyframes pzin3 {
+  0%, 55% { opacity: 0; }
+  59%, 100% { opacity: 1; }
+}
+@keyframes pzclimb {
+  0%, 48% { transform: translateY(48px); animation-timing-function: cubic-bezier(.65,0,.35,1); }
+  60%, 100% { transform: none; }
+}
+@keyframes pzdown {
+  0%, 48% { transform: translateY(-24px); animation-timing-function: cubic-bezier(.65,0,.35,1); }
+  60%, 100% { transform: none; }
+}
+@keyframes pzlift {
+  0%, 42% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.65,0,.35,1); }
+  47.9%, 100% { opacity: 1; transform: translate(22px,5px) scale(1.5); }
+}
+@keyframes pzbutton {
+  0%, 47.9% { opacity: 0; transform: scale(.7); }
+  48% { opacity: 1; transform: scale(.7); animation-timing-function: cubic-bezier(.22,1,.36,1); }
+  54%, 66% { opacity: 1; transform: none; box-shadow: 0 0 0 0 rgba(11,107,203,0); }
+  68% { transform: scale(.95); box-shadow: 0 0 0 0 rgba(11,107,203,.45); }
+  71% { transform: none; }
+  78%, 100% { opacity: 1; transform: none; box-shadow: 0 0 0 9px rgba(11,107,203,0); }
+}
+/* No movement: only the finished fix, with its note. */
+@media (prefers-reduced-motion: reduce) {
+  .page .stage .cliptoggle,.page .flip .rv:not(.fix),.page .state:not(.now) {
+    display: none;
   }
 }

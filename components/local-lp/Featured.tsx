@@ -13,7 +13,7 @@ export default function Featured() {
             <p className={s.eyebrow}><Spark />Featured client</p>
             <h2>We lead the website for <span className={s.hm}>Melbourne Entertainment Company</span></h2>
           </div>
-          <p className={s.body}>We redesigned the site and its landing pages and applied the SEO work with MEC&apos;s SEO specialist. About 3 years on, we look after hundreds of pages.</p>
+          <p className={s.body}>We redesigned the site and its landing pages. Then we managed it and kept improving it for three years. It is now <strong>one of the top</strong> entertainment agency websites in Melbourne.</p>
         </div>
         <div className={s.crow}>
           <BeforeAfter />

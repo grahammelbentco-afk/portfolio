@@ -15,7 +15,7 @@ export default function Hero() {
             <Spark />
             <span>Are you a local business in {lp.area}, Victoria?</span>
           </p>
-          <h1><span className={s.ln}>See your new </span><span className={s.ln}>website free, </span><span className={cx("ln hl")}>before you pay a cent.</span></h1>
+          <h1><span className={s.ln}>See your new </span><span className={s.ln}>website for free, </span><span className={cx("ln hl")}>before you pay a cent.</span></h1>
         </div>
         <PreviewForm />
         <div className={s.hmore}>
