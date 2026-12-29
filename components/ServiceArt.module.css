@@ -867,14 +867,27 @@
   display: none;
 }
 
+/* A short, whole phone here, not one running off the tile's bottom edge. */
 .scene[data-portfolio] .phone {
-  left: calc(272 * var(--u));
+  bottom: auto;
+  left: calc(264 * var(--u));
+  height: calc(206 * var(--u));
+}
+
+.scene[data-portfolio] .phoneBlock {
+  display: none;
 }
 
 /* Quarter tiles on small laptops: keep clear of the platform logos. */
 @container service (max-width: 339px) {
   .scene[data-portfolio] :is(.plane, .trail) {
     display: none;
+  }
+
+  .scene[data-portfolio] .phone {
+    top: calc(22 * var(--u));
+    transform: rotate(5deg) scale(0.82);
+    transform-origin: 100% 0;
   }
 
   .scene[data-portfolio][data-scene="social"] {

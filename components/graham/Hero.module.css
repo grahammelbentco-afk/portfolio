@@ -89,6 +89,19 @@
 }
 
 
+.ledeLink {
+  color: var(--white);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--aqua);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.ledeLink:hover {
+  color: var(--seafoam);
+}
+
 /* Graham's row of social icons under the lede. */
 .social {
   display: flex;
@@ -531,7 +544,7 @@ a.socialItem:hover {
   }
 
   .lines {
-    min-height: calc(var(--fs) * 3.6 + 12rem);
+    min-height: calc(var(--fs) * 3.6 + 14rem);
   }
 
   .mobileActions {

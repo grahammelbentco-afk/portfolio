@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { hero } from "@/content/graham/homepage";
 import HeroMotion from "./HeroMotion";
 import StatsRail from "./StatsRail";
@@ -77,7 +78,13 @@ export default function Hero({ visual, id = "top" }: { visual?: React.ReactNode;
 
           {/* Under "DIGITAL", in the open wall left of Graham. */}
           <div className={styles.intro} data-intro="fade">
-            <p className={styles.lede}>{hero.lede}</p>
+            <p className={styles.lede}>
+              {hero.lede.before}{" "}
+              <Link href={hero.lede.link.href} className={styles.ledeLink}>
+                {hero.lede.link.label}
+              </Link>{" "}
+              {hero.lede.after}
+            </p>
             {/* Facebook and Instagram (Graham, 2026-12-29); the footer lists every profile. */}
             <ul className={styles.social}>
               {hero.social

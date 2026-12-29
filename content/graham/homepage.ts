@@ -129,7 +129,12 @@ export const hero = {
     lines: ["I support", "digital", "Agencies,", "grow with me."],
     spoken: "I support digital. Agencies, grow with me.",
   },
-  lede: "I’m a developer who works as an extension of digital agencies, handling fast, polished and reliable website production.",
+  // The link goes to the agency homepage (Graham, 2026-12-29).
+  lede: {
+    before: "I’m a developer and",
+    link: { label: "founder of Webleta", href: "/" },
+    after: "who works as an extension of digital agencies, handling fast, polished and reliable website production.",
+  },
   actions: [
     { label: "Send me an email", href: "mailto:graham.orprecio12@gmail.com" },
     { label: "Message me on WhatsApp", href: "https://wa.me/639556229968" },
