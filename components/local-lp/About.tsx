@@ -19,7 +19,7 @@ export default function About() {
             </span>
             <dl>
               <dt>Graham Orprecio</dt>
-              <dd>Founder, Webleta</dd>
+              <dd>Your contact person</dd>
             </dl>
             <a className={cx("btn call")} href={booking} target="_blank" rel="noopener noreferrer"><Phone />Book a call</a>
           </div>

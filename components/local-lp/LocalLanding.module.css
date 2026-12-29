@@ -2348,6 +2348,8 @@
   gap: 18px clamp(12px, 3vw, 18px);
   align-items: center;
   margin-top: 36px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid rgba(7,34,59,.2);
 }
 @media (min-width: 900px) {
   .page .who .one {
