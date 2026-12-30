@@ -699,6 +699,8 @@ export type Project = {
   sector: string;
   /** Graham's whole presentation board, exported at 640 and 1000 wide. Width and height are the 1000 file's. */
   image: { base: string; w: number; h: number; alt: string };
+  /** A 9:16 clip. The preview gets a play button and opens it in a popup, full screen on phones. */
+  video?: { src: string; label: string; length: string };
 };
 
 export const work = {
@@ -710,7 +712,8 @@ export const work = {
   cta: { lead: "A selection of web work covering development, design, e-commerce and digital services for agency and direct clients.", label: "Discuss agency work", href: booking },
   items: [
     { id: "pyper", name: "Pay the Pyper", sector: "Digital Services",
-      image: { base: "/images/work/pyper", w: 1000, h: 1602, alt: "Pay the Pyper: two dark homepage layouts with green headlines and phone screens, on a green presentation board." } },
+      image: { base: "/images/work/pyper", w: 1000, h: 1602, alt: "Pay the Pyper: two dark homepage layouts with green headlines and phone screens, on a green presentation board." },
+      video: { src: "/videos/work-pyper.mp4", label: "Pay the Pyper website", length: "51 seconds" } },
     { id: "groundcontrol", name: "Ground Control Systems", sector: "E-commerce",
       image: { base: "/images/work/groundcontrol", w: 1000, h: 993, alt: "Ground Control Systems: night photos of bike racks with orange highlights, on an orange board." } },
     { id: "wazzas", name: "Wazzas Pool", sector: "Services",
@@ -728,7 +731,8 @@ export const work = {
     { id: "fort", name: "The Fort", sector: "Services",
       image: { base: "/images/work/fort", w: 1000, h: 1069, alt: "The Fort: air conditioning repair, cleaning and installation pages in light blue, on a pale blue board." } },
     { id: "mec", name: "Melbourne Entertainment Company", sector: "Services",
-      image: { base: "/images/work/mec", w: 1000, h: 1280, alt: "Melbourne Entertainment Company: black and white performer photos across two page layouts, on a blush board." } },
+      image: { base: "/images/work/mec", w: 1000, h: 1280, alt: "Melbourne Entertainment Company: black and white performer photos across two page layouts, on a blush board." },
+      video: { src: "/videos/work-mec.mp4", label: "Melbourne Entertainment Company website", length: "50 seconds" } },
     { id: "legal", name: "411 Legal Services", sector: "Services",
       image: { base: "/images/work/legal", w: 1000, h: 1793, alt: "411 Legal Services: navy and white pages with lawyer portraits and practice areas, on a dark navy board." } },
     { id: "bonsai", name: "Bonsai", sector: "E-commerce",

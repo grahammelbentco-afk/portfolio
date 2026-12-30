@@ -1,0 +1,105 @@
+/* A project preview that opens a video: the button over the picture, and the popup player. */
+.play {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  background: none;
+  cursor: pointer;
+}
+
+.icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: rgb(7 34 59 / 0.72);
+  box-shadow: 0 0 0 2px rgb(255 255 255 / 0.85);
+  transform: translate(-50%, -50%);
+  transition: background 200ms;
+}
+
+.play:hover .icon {
+  background: var(--deep-water);
+}
+
+.icon svg {
+  width: 52%;
+  fill: var(--white);
+}
+
+/* Inside the edge: the preview crops anything drawn outside it. */
+.play:focus-visible {
+  outline: 3px solid var(--aqua);
+  outline-offset: -3px;
+}
+
+.player {
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  overflow: visible;
+  background: transparent;
+}
+
+.player::backdrop {
+  background: rgb(2 12 22 / 0.92);
+}
+
+.player video {
+  display: block;
+  width: min(92vw, 84dvh * 9 / 16);
+  aspect-ratio: 9 / 16;
+  border-radius: 16px;
+  background: var(--deep-water);
+}
+
+.close {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--white);
+  box-shadow: 0 0 0 2px rgb(7 34 59 / 0.72);
+  color: var(--deep-water);
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.close:focus-visible {
+  outline: 3px solid var(--aqua);
+  outline-offset: 2px;
+}
+
+/* Phones: the player fills the screen. */
+@media (max-width: 639px), (max-height: 500px) and (pointer: coarse) {
+  .player,
+  .player video {
+    width: 100vw;
+    height: 100dvh;
+  }
+
+  .player video {
+    aspect-ratio: auto;
+    border-radius: 0;
+    background: #000;
+    object-fit: contain;
+  }
+}
+
+:global(html):has(.player[open]) :global(body) {
+  overflow: hidden;
+}

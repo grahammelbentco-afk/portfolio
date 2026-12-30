@@ -1,6 +1,7 @@
-import { work } from "@/content/homepage";
+import { work, type Project } from "@/content/homepage";
 import Eyebrow from "./Eyebrow";
 import HeroGradient from "./HeroGradient";
+import WorkVideo from "./WorkVideo";
 import styles from "./Work.module.css";
 
 /**
@@ -29,9 +30,8 @@ export default function Work() {
       </div>
 
       <ul className={`container ${styles.grid}`}>
-        {work.items.map((p) => (
-          <li key={p.id} data-project={p.id}>
-            <div className={styles.shot}>
+        {work.items.map((p: Project) => {
+          const picture = (
               <img
                 src={`${p.image.base}-1000.webp`}
                 srcSet={`${p.image.base}-640.webp 640w, ${p.image.base}-1000.webp 1000w`}
@@ -42,11 +42,15 @@ export default function Work() {
                 loading="lazy"
                 decoding="async"
               />
-            </div>
-            <h3 className={styles.name}>{p.name}</h3>
-            <p className={styles.sector}>{p.sector}</p>
-          </li>
-        ))}
+          );
+          return (
+            <li key={p.id} data-project={p.id}>
+              <div className={styles.shot}>{p.video ? <WorkVideo {...p.video}>{picture}</WorkVideo> : picture}</div>
+              <h3 className={styles.name}>{p.name}</h3>
+              <p className={styles.sector}>{p.sector}</p>
+            </li>
+          );
+        })}
         <li className={styles.next}>
           <p className={styles.nextLead}>{work.cta.lead}</p>
           <a href={work.cta.href} className={`btn btn-lg ${styles.cta}`}>
