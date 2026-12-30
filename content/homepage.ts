@@ -634,6 +634,8 @@ export type Project = {
   sector: string;
   /** Graham's whole presentation board, exported at 640 and 1000 wide. Width and height are the 1000 file's. */
   image: { base: string; w: number; h: number; alt: string };
+  /** A 9:16 clip. The preview gets a play button and opens it in a popup, full screen on phones. */
+  video?: { src: string; label: string; length: string };
 };
 
 export const work = {
@@ -642,11 +644,13 @@ export const work = {
   cta: { lead: "Yours could be the next one.", ...startProject },
   items: [
     { id: "pyper", name: "Pay the Pyper", sector: "Team payments app",
-      image: { base: "/images/work/pyper", w: 1000, h: 1602, alt: "Pay the Pyper: two dark homepage layouts with green headlines and phone screens, on a green presentation board." } },
+      image: { base: "/images/work/pyper", w: 1000, h: 1602, alt: "Pay the Pyper: two dark homepage layouts with green headlines and phone screens, on a green presentation board." },
+      video: { src: "/videos/work-pyper.mp4", label: "Pay the Pyper website", length: "51 seconds" } },
     { id: "wazzas", name: "Wazzas Pool", sector: "Pool builder, Gold Coast",
       image: { base: "/images/work/wazzas", w: 1000, h: 2090, alt: "Wazzas Pool: two long homepage layouts with photos of finished concrete pools, on a blue presentation board." } },
     { id: "mec", name: "Melbourne Entertainment Company", sector: "Wedding and event entertainment",
-      image: { base: "/images/work/mec", w: 1000, h: 1280, alt: "Melbourne Entertainment Company: black and white performer photos across two page layouts, on a blush board." } },
+      image: { base: "/images/work/mec", w: 1000, h: 1280, alt: "Melbourne Entertainment Company: black and white performer photos across two page layouts, on a blush board." },
+      video: { src: "/videos/work-mec.mp4", label: "Melbourne Entertainment Company website", length: "50 seconds" } },
     { id: "belly", name: "Belly", sector: "Restaurant and online ordering",
       image: { base: "/images/work/belly", w: 1000, h: 993, alt: "Belly: burgers, fries and a product grid with red order buttons, on a red and yellow board." } },
     { id: "legal", name: "411 Legal Services", sector: "Law firm",
