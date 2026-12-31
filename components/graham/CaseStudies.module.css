@@ -1,0 +1,702 @@
+/* Story viewer. Phones: one full-screen card, tap the sides to move. From 768px: a 9:16 card
+   in the middle with its neighbours dimmed beside it. */
+.viewer {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: #05111e;
+  color: #fff;
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: normal;
+  text-align: left;
+  white-space: normal;
+}
+
+:global(html):has(.viewer[open]) {
+  overflow: hidden;
+}
+
+.viewer button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.stage {
+  position: relative;
+  height: 100%;
+  min-height: 480px;
+  overflow: hidden;
+}
+
+.top,
+.prev,
+.next,
+.side {
+  display: none;
+}
+
+/* --c is one design pixel (a 390 × 800 phone, or the 484px desktop card), so everything in a
+   card scales with it and the whole card always fits. */
+.card {
+  --c: clamp(0.7px, min(100cqw / 390, 100cqh / 800), 1.2px);
+
+  position: absolute;
+  inset: 0;
+  container-type: size;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--ink);
+  transform: translateX(calc(var(--d) * 100%));
+  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.body {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  padding: calc(14 * var(--c)) calc(20 * var(--c)) 0;
+}
+
+.bars {
+  display: flex;
+  gap: 4px;
+}
+
+.bars > span {
+  height: 3px;
+  flex: 1;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--track);
+}
+
+.bars > span > span {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--ink);
+}
+
+.bars [data-state="done"] {
+  width: 100%;
+}
+
+/* The bar is also the timer: when it fills, the next project slides in. */
+.bars [data-state="now"] {
+  animation: fill 6s linear forwards;
+}
+
+@keyframes fill {
+  to {
+    width: 100%;
+  }
+}
+
+.bar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  gap: calc(10 * var(--c));
+  margin-top: calc(8 * var(--c));
+}
+
+.bar img {
+  width: calc(36 * var(--c));
+  height: calc(36 * var(--c));
+  flex: none;
+  border-radius: 50%;
+}
+
+.bar p {
+  flex: 1;
+  font-size: max(13px, 15 * var(--c));
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.bar p span {
+  padding-left: 6px;
+  font-weight: 500;
+}
+
+.bar button {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  place-items: center;
+}
+
+.pause svg {
+  width: calc(20 * var(--c));
+}
+
+.cardClose {
+  margin-right: -10px;
+}
+
+.cardClose svg {
+  width: calc(24 * var(--c));
+}
+
+.type {
+  margin-top: calc(16 * var(--c));
+  font-size: max(13px, 16 * var(--c));
+  font-weight: 600;
+}
+
+.name {
+  margin-top: calc(6 * var(--c));
+  font-size: max(13px, 38 * var(--c));
+  letter-spacing: -0.04em;
+}
+
+.line {
+  /* Short lines wrap too, so every project has two. */
+  max-width: 84%;
+  margin-top: calc(12 * var(--c));
+  font-size: max(13px, 17 * var(--c));
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+.stats {
+  display: flex;
+  gap: calc(18 * var(--c));
+  margin: calc(18 * var(--c)) 0 0;
+}
+
+.stats div {
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+.stats dt {
+  font-size: max(12px, 14 * var(--c));
+  font-weight: 500;
+}
+
+.stats dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: max(13px, 30 * var(--c));
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+/* Two tilted mockups, the second one lying over the first. */
+.shots {
+  position: relative;
+  min-height: 0;
+  flex: 1;
+  margin-top: calc(26 * var(--c));
+}
+
+.window,
+.phone {
+  position: absolute;
+  margin: 0;
+  overflow: hidden;
+  box-shadow: 0 calc(16 * var(--c)) calc(38 * var(--c)) rgb(5 17 30 / 0.36);
+}
+
+.window {
+  top: 1%;
+  left: -1.5%;
+  display: flex;
+  width: 95%;
+  height: 64%;
+  flex-direction: column;
+  border-radius: calc(12 * var(--c));
+  background: #fff;
+  rotate: -2.4deg;
+}
+
+.window + .window {
+  top: 47%;
+  right: -2%;
+  left: auto;
+  height: 78%;
+  rotate: 2.2deg;
+}
+
+/* Beside a phone, the window is only as tall as its screenshot. */
+.window:has(+ .phone) {
+  height: auto;
+}
+
+.window figcaption {
+  display: flex;
+  height: calc(32 * var(--c));
+  flex: none;
+  align-items: center;
+  gap: calc(5 * var(--c));
+  padding: 0 calc(12 * var(--c));
+  background: #05111e;
+  color: #fff;
+  font-size: max(11px, 14 * var(--c));
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.window figcaption i {
+  width: calc(8 * var(--c));
+  height: calc(8 * var(--c));
+  flex: none;
+  border-radius: 50%;
+  background: #19e3d2;
+}
+
+.window figcaption span {
+  margin-left: calc(6 * var(--c));
+}
+
+.window + .window figcaption {
+  background: #fff;
+  color: #07223b;
+}
+
+.window + .window figcaption i {
+  background: #b9c8d0;
+}
+
+.window > div {
+  min-height: 0;
+  flex: 1;
+  overflow: hidden;
+}
+
+.window img,
+.phone img {
+  width: 100%;
+  height: auto;
+}
+
+.phone {
+  top: 31%;
+  right: 0;
+  width: 51%;
+  border: calc(5 * var(--c)) solid #05111e;
+  border-radius: calc(22 * var(--c));
+  background: #05111e;
+  rotate: 4deg;
+}
+
+.watch {
+  position: absolute;
+  z-index: 3;
+  top: 27%;
+  left: 50%;
+  display: grid;
+  justify-items: center;
+  gap: calc(12 * var(--c));
+  transform: translate(-50%, -50%);
+}
+
+/* Clear of the phone on the right. */
+.phone ~ .watch {
+  top: 38%;
+  left: 25%;
+}
+
+.watch span {
+  display: grid;
+  width: calc(84 * var(--c));
+  height: calc(84 * var(--c));
+  place-items: center;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 12px 34px rgb(5 17 30 / 0.45);
+  color: #07223b;
+}
+
+.watch svg {
+  width: calc(36 * var(--c));
+}
+
+.watch b {
+  padding: calc(7 * var(--c)) calc(14 * var(--c));
+  border-radius: calc(16 * var(--c));
+  background: #07223b;
+  color: #fff;
+  font-size: max(13px, 15 * var(--c));
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.tapBack,
+.tapNext {
+  position: absolute;
+  top: 90px;
+  bottom: 0;
+}
+
+.tapBack {
+  left: 0;
+  width: 34%;
+}
+
+.tapNext {
+  right: 0;
+  width: 66%;
+}
+
+.player {
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+  background: #05111e;
+}
+
+.player video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.player button {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border-radius: 50%;
+  background: rgb(5 17 30 / 0.7);
+  color: #fff;
+}
+
+.player svg {
+  width: 22px;
+}
+
+/* A card that is one video. The picture carries its own captions and logos, so the controls sit
+   in its empty bottom strip. Phones taller than 9:16 have room for the close button above it. */
+.clip {
+  --gap: clamp(0px, 100cqh - 177.78cqw, 74px);
+
+  position: absolute;
+  inset: var(--gap) 0 auto;
+  height: min(100cqh, 177.78cqw);
+}
+
+.clip::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 24%;
+  background: linear-gradient(rgb(5 17 30 / 0), rgb(5 17 30 / 0.92) 62%, #05111e);
+  pointer-events: none;
+}
+
+.clip video,
+.clip img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* The strip above the video on tall phones, in the colours of its top edge. The video fades into
+   it over its first few pixels, and it darkens towards the top to keep the bars readable. */
+.blend {
+  position: absolute;
+  z-index: -1;
+  bottom: calc(100% - var(--gap) * 0.4);
+  left: 0;
+  width: 100%;
+  height: calc(var(--gap) * 1.4);
+  -webkit-mask-image: linear-gradient(rgb(0 0 0 / 0.62), #000 75%);
+  mask-image: linear-gradient(rgb(0 0 0 / 0.62), #000 75%);
+}
+
+/* A film that runs to its bottom edge sits at the bottom of the screen: its top is always plain,
+   so all the spare height goes there. */
+[data-clip="full"] .clip {
+  --gap: max(0px, 100cqh - 177.78cqw);
+}
+
+[data-clip="photo"] .clip img {
+  object-fit: cover;
+}
+
+/* Darker towards the top, so the name and buttons are easy to read on any photo. */
+[data-clip="photo"] .clip::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: calc(var(--gap) * -1) 0 auto;
+  height: 130px;
+  background: linear-gradient(rgb(5 17 30 / 0.72), rgb(5 17 30 / 0));
+}
+
+[data-clip="full"] .clip::after {
+  content: none;
+}
+
+.clip video,
+.clip img {
+  -webkit-mask-image: linear-gradient(transparent, #000 calc(var(--gap) * 0.24));
+  mask-image: linear-gradient(transparent, #000 calc(var(--gap) * 0.24));
+}
+
+[aria-hidden="false"] .bars,
+[aria-hidden="false"] .client,
+.clipButtons {
+  position: relative;
+  z-index: 2;
+}
+
+[data-clip] .bars > span {
+  background: rgb(128 148 166 / 0.6);
+}
+
+[data-clip]:not([data-clip="photo"]) .bars > span > span {
+  background: #19e3d2;
+}
+
+[data-clip]:not([data-clip="photo"]) .bar p {
+  visibility: hidden;
+}
+
+.viewer [data-clip] .cardClose {
+  border-radius: 50%;
+  background: rgb(5 17 30 / 0.7);
+}
+
+/* A film with moving light and dark scenes: every button gets its own dark circle. */
+.viewer [data-clip="full"] .bar button {
+  margin: 0;
+  border-radius: 50%;
+  background: rgb(5 17 30 / 0.7);
+  color: #fff;
+}
+
+[data-clip="full"] .bar svg {
+  width: 21px;
+}
+
+/* One story has nothing before or after it. */
+[data-single] .tapBack,
+[data-single] .tapNext,
+.viewer [data-single] .prev,
+.viewer [data-single] .next {
+  display: none;
+}
+
+.client {
+  margin-top: auto;
+  padding: 0 104px calc(18 * var(--c)) 0;
+}
+
+.client h3 {
+  font-size: max(16px, 21 * var(--c));
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.client p {
+  margin-top: 2px;
+  font-size: max(12px, 14 * var(--c));
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.body > .clipButtons {
+  position: absolute;
+  right: calc(12 * var(--c));
+  bottom: calc(14 * var(--c));
+  display: flex;
+}
+
+.clipButtons button {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+}
+
+.clipButtons svg {
+  width: 24px;
+}
+
+.clipButtons .pause {
+  margin: 0;
+}
+
+.clipButtons .pause svg {
+  width: 21px;
+}
+
+@media (min-width: 768px) {
+  .clip video {
+    cursor: pointer;
+  }
+
+  .stage {
+    --card-h: min(calc(100vh - 56px), 860px);
+  }
+
+  .top {
+    position: absolute;
+    z-index: 7;
+    top: 24px;
+    right: 24px;
+    left: 32px;
+    display: flex;
+    align-items: center;
+    pointer-events: none;
+  }
+
+  .top img {
+    width: auto;
+    height: 28px;
+  }
+
+  .top h2 {
+    margin-left: 18px;
+    padding-left: 18px;
+    border-left: 1px solid rgb(255 255 255 / 0.35);
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: 0;
+    line-height: 28px;
+  }
+
+  .top button {
+    display: grid;
+    width: 48px;
+    height: 48px;
+    margin-left: auto;
+    place-items: center;
+    pointer-events: auto;
+  }
+
+  .top svg {
+    width: 30px;
+  }
+
+  .card {
+    --c: calc(100cqw / 484);
+
+    inset: 50% auto auto 50%;
+    height: var(--card-h);
+    aspect-ratio: 9 / 16;
+    border-radius: 18px;
+    transform: translate(-50%, -50%) translateX(var(--x)) scale(var(--s));
+  }
+
+  .body {
+    padding: calc(14 * var(--c)) calc(26 * var(--c)) 0;
+  }
+
+  .pause {
+    margin-right: -12px;
+  }
+
+  .bar .cardClose,
+  .tapBack,
+  .tapNext {
+    display: none;
+  }
+
+  .type {
+    margin-top: calc(20 * var(--c));
+  }
+
+  .name {
+    font-size: max(13px, 46 * var(--c));
+  }
+
+  .line {
+    font-size: max(13px, 18 * var(--c));
+  }
+
+  .stats {
+    gap: calc(26 * var(--c));
+  }
+
+  .viewer .side {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: calc(12 * var(--c));
+    padding: 0 calc(40 * var(--c));
+    background: rgb(5 17 30 / 0.92);
+    color: #fff;
+    text-align: center;
+  }
+
+  .side b {
+    font-family: var(--font-display);
+    font-size: max(13px, 44 * var(--c));
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.05;
+  }
+
+  .side span {
+    font-size: max(13px, 24 * var(--c));
+    font-weight: 500;
+  }
+
+  .viewer .prev,
+  .viewer .next {
+    position: absolute;
+    z-index: 6;
+    top: calc(50% - 22px);
+    display: grid;
+    width: 44px;
+    height: 44px;
+    place-items: center;
+    border-radius: 50%;
+    background: #fff;
+    color: #07223b;
+  }
+
+  .prev {
+    left: calc(50% - var(--card-h) * 0.28125 - 62px);
+  }
+
+  .next {
+    right: calc(50% - var(--card-h) * 0.28125 - 62px);
+  }
+
+  .prev svg,
+  .next svg {
+    width: 20px;
+  }
+}
+
+/* No auto-advance and no sliding when motion is turned off. */
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+
+  .bars [data-state="now"] {
+    width: 100%;
+    animation: none;
+  }
+}
