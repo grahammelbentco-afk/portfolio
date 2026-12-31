@@ -32,7 +32,7 @@ export const profile = {
     { value: "15", label: "clients" },
   ],
   promise: "More calls, bookings and sales for local businesses",
-  role: "Developer, designer and consultant.",
+  role: "Book to boost your digital presence.",
   /** The icons are the ones on the homepage's service tiles. */
   services: [
     { name: "Web development", icon: "code" },
