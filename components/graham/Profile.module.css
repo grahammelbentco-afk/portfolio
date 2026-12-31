@@ -414,12 +414,11 @@
   }
 }
 
-/* Close together from the left, like Instagram's. Labels keep their own width on small phones. */
 .highlights {
   display: flex;
-  gap: calc(5 * var(--u));
+  justify-content: space-between;
   padding: calc(14 * var(--u)) 0 calc(12 * var(--u));
-  font-size: max(10px, 10.5 * var(--u));
+  font-size: max(10px, 11 * var(--u));
   font-weight: 500;
   letter-spacing: -0.01em;
   text-align: center;
@@ -430,7 +429,7 @@
 .highlightButton {
   display: flex;
   min-width: max-content;
-  width: calc(60 * var(--u));
+  width: calc(70 * var(--u));
   flex-direction: column;
   align-items: center;
   gap: calc(6 * var(--u));
@@ -447,8 +446,8 @@
 }
 
 .ring {
-  width: calc(58 * var(--u));
-  height: calc(58 * var(--u));
+  width: calc(62 * var(--u));
+  height: calc(62 * var(--u));
   padding: calc(3 * var(--u));
   border: 2px solid rgb(168 245 226 / 0.6);
   border-radius: 50%;
@@ -893,6 +892,7 @@
   }
 
   .highlights {
+    justify-content: flex-start;
     gap: max(8px, 10 * var(--u));
     padding: calc(20 * var(--u)) 0 0;
     font-size: max(12px, 14 * var(--u));
