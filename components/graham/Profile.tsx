@@ -3,11 +3,10 @@ import Link from "next/link";
 import ServiceIcon from "@/components/ServiceIcon";
 import Spark from "@/components/Spark";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
-import { clients, highlightImages, intro, life, links, profile, socials, tools, working } from "@/content/graham";
+import { clients, highlightImages, links, profile, socials, tools } from "@/content/graham";
 import CaseStudies from "./CaseStudies";
 import Grip from "./Grip";
 import IntroAvatar from "./Intro";
-import Photos from "./Photos";
 import Reviews from "./Reviews";
 import Testimonials from "./Testimonials";
 import styles from "./Profile.module.css";
@@ -67,9 +66,8 @@ export default function Profile() {
           </h1>
 
           <div className={styles.bio}>
-            <p>{profile.promise}</p>
             <p>
-              {profile.role} <span>Founder of <Link href="/">@webleta</Link></span>
+              {profile.role} <i>·</i> <span>Founder of <Link href="/">@webleta</Link></span>
             </p>
           </div>
 
@@ -123,22 +121,6 @@ export default function Profile() {
                 Reviews
               </Reviews>
             </li>
-            <li>
-              <Photos title="Working" stories={working} buttonClass={styles.highlightButton}>
-                <span className={styles.ring}>
-                  <img src={highlightImages.working} alt="" />
-                </span>
-                Working
-              </Photos>
-            </li>
-            <li>
-              <Photos title="Life" stories={life} buttonClass={styles.highlightButton}>
-                <span className={styles.ring}>
-                  <img src={highlightImages.life} alt="" />
-                </span>
-                Life
-              </Photos>
-            </li>
           </ul>
         </div>
       </section>
@@ -146,11 +128,6 @@ export default function Profile() {
       <section id="about" aria-label="About Graham" className={styles.sheet}>
         <Grip />
         <div className={styles.inner}>
-          <p className={styles.intro}>
-            {intro.text}
-            <mark>{intro.marked}</mark>
-          </p>
-
           <div className={styles.clients}>
             <div className={styles.clientsHead}>
               <h2 className={styles.title}>
@@ -204,7 +181,7 @@ export default function Profile() {
               </div>
 
               <footer className={styles.footer}>
-                <p>© 2026 Webleta. Graham Orprecio</p>
+                <p>© 2027 Webleta. Graham Orprecio</p>
                 <div>
                   <a href={links.instagram}>Instagram</a>
                   <a href={links.facebook}>Facebook</a>

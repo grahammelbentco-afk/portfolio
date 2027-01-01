@@ -309,12 +309,6 @@
   transform: translate(-50%, -50%);
 }
 
-/* Clear of the phone on the right. */
-.phone ~ .watch {
-  top: 38%;
-  left: 25%;
-}
-
 .watch span {
   display: grid;
   width: calc(84 * var(--c));
