@@ -31,8 +31,7 @@ export const profile = {
     { value: "40+", label: "projects" },
     { value: "15", label: "clients" },
   ],
-  promise: "More calls, bookings and sales for local businesses",
-  role: "Book to boost your digital presence.",
+  role: "Boost digital presence · Increase conversion",
   /** The icons are the ones on the homepage's service tiles. */
   services: [
     { name: "Web development", icon: "code" },
@@ -52,13 +51,6 @@ export const highlightImages = {
   testimonials: img("highlight-testimonials"),
   caseStudies: img("highlight-case-studies"),
   reviews: img("highlight-reviews"),
-  working: img("working"),
-  life: img("life"),
-};
-
-export const intro = {
-  text: "I design, build and look after websites for agencies and local businesses. They look sharp, load fast and are ",
-  marked: "built to bring in work.",
 };
 
 /** Logo files in public/brands/clients/, which take one tone. `ar` is width / height. */
@@ -117,6 +109,18 @@ export type CaseStudy = {
 
 export const caseStudies: CaseStudy[] = [
   {
+    name: "Pay the Pyper",
+    type: "Digital services",
+    line: "An app that collects team dues, so captains don’t have to.",
+    bg: "#48DB45",
+    dark: false,
+    shots: [
+      { title: "Pay the Pyper", src: img("case-pyper"), alt: "Pay the Pyper homepage with the headline Run the team, not the books" },
+      { title: "Chasing $20", src: img("case-pyper"), alt: "Further down the page: the problems the app solves", from: 37.5 },
+    ],
+    video: { src: "/videos/work-pyper.mp4", time: "0:51" },
+  },
+  {
     name: "Melbourne Entertainment Co",
     type: "Website and SEO",
     line: "Wedding and corporate entertainment, from DJs to live bands.",
@@ -143,6 +147,43 @@ export const caseStudies: CaseStudy[] = [
       { title: "Ground Control Systems", src: img("case-groundcontrol"), alt: "Ground Control Systems homepage with the headline Design. Build. Install." },
       { title: "We build solutions", src: img("case-groundcontrol"), alt: "Further down the page: company figures and a bike in a rack", from: 36.6 },
     ],
+    video: { src: "/videos/work-groundcontrol.mp4", time: "0:52" },
+  },
+  {
+    name: "The Fort",
+    type: "Services",
+    line: "Aircon repair, cleaning, installation and supply.",
+    bg: "#7CC4EE",
+    dark: false,
+    shots: [
+      { title: "The Fort", src: img("case-fort"), alt: "The Fort homepage with an aircon technician at work" },
+      { title: "Our services", src: img("case-fort"), alt: "Further down the page: repair, cleaning and installation", from: 52 },
+    ],
+    video: { src: "/videos/work-fort.mp4", time: "0:52" },
+  },
+  {
+    name: "Coach Marc on the Road",
+    type: "Lifestyle",
+    line: "A travel blog with trips, photos and a world map.",
+    bg: "#EFCF4C",
+    dark: false,
+    shots: [
+      { title: "Coach Marc on the Road", src: img("case-coachmarc"), alt: "Coach Marc on the Road homepage with a portrait of Marc" },
+      { title: "Travel gallery", src: img("case-coachmarc-2"), alt: "Further down the page: the travel photo gallery", from: 44 },
+    ],
+    video: { src: "/videos/work-coachmarc.mp4", time: "0:52" },
+  },
+  {
+    name: "Oonly Organic",
+    type: "E-commerce",
+    line: "An online store for organic hand and body lotion.",
+    bg: "#4B5424",
+    dark: true,
+    shots: [
+      { title: "Oonly Organic", src: img("case-oonly"), alt: "Oonly Organic homepage with the headline Clean Ingredients. Moisture that Lasts." },
+      { title: "Who we are", src: img("case-oonly-2"), alt: "Further down the page: the mission, the story and a newsletter form" },
+    ],
+    video: { src: "/videos/work-oonly.mp4", time: "0:52" },
   },
   {
     name: "Rack n Road",
@@ -154,6 +195,7 @@ export const caseStudies: CaseStudy[] = [
       { title: "Rack n Road", src: img("case-racknroad"), alt: "Rack n Road homepage with the headline We fit for adventure" },
       { title: "The Rack n Road difference", src: img("case-racknroad"), alt: "Further down the page: services and store locations", from: 32 },
     ],
+    video: { src: "/videos/work-racknroad.mp4", time: "0:52" },
   },
   {
     name: "Wazzas Pool",
@@ -165,18 +207,31 @@ export const caseStudies: CaseStudy[] = [
       { title: "Wazzas Pool", src: img("case-wazzas"), alt: "Wazzas Pool homepage with a finished backyard pool" },
       { title: "Pool building services", src: img("case-wazzas"), alt: "Further down the page: new pools and renovations", from: 45.5 },
     ],
+    video: { src: "/videos/work-wazzas.mp4", time: "0:52" },
   },
   {
-    name: "Pay the Pyper",
+    name: "Portside Marketing",
     type: "Digital services",
-    line: "An app that collects team dues, so captains don’t have to.",
-    bg: "#48DB45",
-    dark: false,
+    line: "Web design, branding and SEO from a marketing agency.",
+    bg: "#1668B3",
+    dark: true,
     shots: [
-      { title: "Pay the Pyper", src: img("case-pyper"), alt: "Pay the Pyper homepage with the headline Run the team, not the books" },
-      { title: "Chasing $20", src: img("case-pyper"), alt: "Further down the page: the problems the app solves", from: 37.5 },
+      { title: "Portside Marketing", src: img("case-portside"), alt: "Portside Marketing page with the headline Effective Website Design that Converts" },
+      { title: "Logo design and brand", src: img("case-portside"), alt: "Further down the page: logo and brand design", from: 48.5 },
     ],
-    video: { src: "/videos/work-pyper.mp4", time: "0:51" },
+    video: { src: "/videos/work-portside.mp4", time: "0:52" },
+  },
+  {
+    name: "Adrenaline Solutions",
+    type: "Sport",
+    line: "Coach education and digital services for sports organizations.",
+    bg: "#0B3F8F",
+    dark: true,
+    shots: [
+      { title: "Adrenaline Solutions", src: img("case-adrenaline"), alt: "Adrenaline Solutions homepage with a coach and a young football team" },
+      { title: "Our process", src: img("case-adrenaline"), alt: "Further down the page: the process in three steps", from: 63.5 },
+    ],
+    video: { src: "/videos/work-adrenaline.mp4", time: "0:52" },
   },
   {
     name: "411 Legal Services",
@@ -187,17 +242,6 @@ export const caseStudies: CaseStudy[] = [
     shots: [
       { title: "411 Legal Services", src: "/images/benefits/legal-desktop.webp", alt: "411 Legal Services homepage with the headline Find a Lawyer Near You" },
       { title: "", src: "/images/benefits/legal-phone.webp", alt: "The same homepage on a phone", phone: true },
-    ],
-  },
-  {
-    name: "The Fort",
-    type: "Services",
-    line: "Aircon repair, cleaning, installation and supply.",
-    bg: "#7CC4EE",
-    dark: false,
-    shots: [
-      { title: "The Fort", src: img("case-fort"), alt: "The Fort homepage with an aircon technician at work" },
-      { title: "Our services", src: img("case-fort"), alt: "Further down the page: repair, cleaning and installation", from: 52 },
     ],
   },
   {
@@ -220,28 +264,6 @@ export const caseStudies: CaseStudy[] = [
     shots: [
       { title: "Bonsai", src: img("case-bonsai"), alt: "Bonsai homepage with the headline Potted Bonsai Store" },
       { title: "New products", src: img("case-bonsai"), alt: "Further down the page: featured and new bonsai trees", from: 41 },
-    ],
-  },
-  {
-    name: "Portside Marketing",
-    type: "Digital services",
-    line: "Web design, branding and SEO from a marketing agency.",
-    bg: "#1668B3",
-    dark: true,
-    shots: [
-      { title: "Portside Marketing", src: img("case-portside"), alt: "Portside Marketing page with the headline Effective Website Design that Converts" },
-      { title: "Logo design and brand", src: img("case-portside"), alt: "Further down the page: logo and brand design", from: 48.5 },
-    ],
-  },
-  {
-    name: "John the Traveller",
-    type: "Lifestyle",
-    line: "A travel blog with trips, photos and a world map.",
-    bg: "#24606A",
-    dark: true,
-    shots: [
-      { title: "John the Traveller", src: img("case-johntraveller"), alt: "John the Traveller homepage with a portrait of John" },
-      { title: "Latest blogs", src: img("case-johntraveller"), alt: "Further down the page: the latest travel stories", from: 23.5 },
     ],
   },
 ];
@@ -421,10 +443,3 @@ export const testimonials = [
     },
   },
 ];
-
-export type PhotoStory = { name: string; type: string; bg: string; dark: boolean; clip: { poster: string; label: string } };
-
-/** Empty until Graham's videos arrive. A highlight with nothing in it shows its circle but doesn't open. */
-export const working: PhotoStory[] = [];
-
-export const life: PhotoStory[] = [];
