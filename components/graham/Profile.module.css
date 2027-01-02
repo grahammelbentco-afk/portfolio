@@ -270,19 +270,36 @@
   }
 }
 
+/* Three items with a drawn dot centred in each gap. Every item has a dot on its left; the one
+   that starts a line falls outside the clipped edge, so a wrapped line never begins with a dot. */
 .bio {
+  --gap: 1.3em;
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0 0 0 calc(-1 * var(--gap));
+  padding: 0;
+  clip-path: inset(-6px -6px -6px var(--gap));
   font-size: max(12px, 15 * var(--u));
   line-height: 1.45;
+  list-style: none;
 }
 
-/* One line on desktop. On phones, Founder goes on its own line, without the dot before it. */
-.bio span {
-  display: block;
+.bio li {
+  position: relative;
+  padding-left: var(--gap);
+  white-space: nowrap;
 }
 
-.bio i {
-  display: none;
-  font-style: normal;
+.bio li::before {
+  position: absolute;
+  top: calc(50% + 0.06em);
+  left: calc(var(--gap) / 2);
+  width: 0.3em;
+  height: 0.3em;
+  border-radius: 50%;
+  background: var(--seafoam);
+  content: "";
+  transform: translate(-50%, -50%);
 }
 
 .bio a {
@@ -831,11 +848,6 @@
   .bio {
     font-size: max(13px, 20 * var(--u));
     line-height: 1.4;
-  }
-
-  .bio span,
-  .bio i {
-    display: inline;
   }
 
   .services {

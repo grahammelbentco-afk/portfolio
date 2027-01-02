@@ -65,11 +65,14 @@ export default function Profile() {
             {profile.name.solid} <span>{profile.name.outline}</span>
           </h1>
 
-          <div className={styles.bio}>
-            <p>
-              {profile.role} <i>·</i> <span>Founder of <Link href="/">@webleta</Link></span>
-            </p>
-          </div>
+          <ul className={styles.bio}>
+            {profile.role.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+            <li>
+              Founder of <Link href="/">@webleta</Link>
+            </li>
+          </ul>
 
           <div className={styles.services}>
             <h2>
