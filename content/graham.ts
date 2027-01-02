@@ -31,7 +31,8 @@ export const profile = {
     { value: "40+", label: "projects" },
     { value: "15", label: "clients" },
   ],
-  role: "Boost digital presence · Increase conversion",
+  /** "Founder of @webleta" follows these as the third item. */
+  role: ["Boost digital presence", "Increase conversion"],
   /** The icons are the ones on the homepage's service tiles. */
   services: [
     { name: "Web development", icon: "code" },
